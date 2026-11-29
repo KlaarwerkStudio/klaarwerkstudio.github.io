@@ -16,6 +16,47 @@
 <h2>Wat vraagt de wet?</h2>
 <p>Een VvE moet jaarlijks geld reserveren voor groot onderhoud. Volgens de <a href="https://www.rijksoverheid.nl/onderwerpen/huis-kopen/vraag-en-antwoord/vve-geld-reserveren-groot-onderhoud">Rijksoverheid</a> besluit de vergadering van eigenaars hoe de VvE daaraan voldoet: op basis van een meerjarenonderhoudsplan (MJOP) of met minimaal 0,5% van de herbouwwaarde van het gebouw per jaar. De herbouwwaarde staat meestal op de opstalverzekering.</p>
 <div class="box"><strong>Let op.</strong> Heeft uw VvE een goed meerjarenonderhoudsplan, kijk dan wat dat plan voor uw gebouw vraagt; de 0,5% is dan niet het uitgangspunt. Controleer altijd uw splitsingsreglement en de actuele regels. Deze pagina is geen juridisch advies.</div>
+<h2>Rekenhulp: uw reservefonds tien jaar vooruit</h2>
+<form id="rf" class="rk" onsubmit="return false">
+<label>Saldo reservefonds nu (&euro;)<input id="rb" type="number" step="any" inputmode="decimal" value="38000"></label>
+<label>Storting in jaar 1 (&euro;)<input id="rs" type="number" min="0" step="any" inputmode="decimal" value="6000"></label>
+<label>Verhoging van de storting per jaar (%)<input id="rv" type="number" step="any" inputmode="decimal" value="2"></label>
+<label>Rente per jaar (%)<input id="rr" type="number" step="any" inputmode="decimal" value="2"></label>
+<label>Prijsstijging per jaar (%)<input id="rp" type="number" step="any" inputmode="decimal" value="3"></label>
+<label>Herbouwwaarde (&euro;, staat op het polisblad)<input id="rh" type="number" min="0" step="any" inputmode="decimal" value="1100000"></label>
+<p><strong>Geplande grote uitgaven per jaar</strong>, tegen de prijs van nu (&euro;):</p>
+<div class="rkgrid"><label>Jaar 1<input id="u1" type="number" min="0" step="any" inputmode="decimal" value="0"></label><label>Jaar 2<input id="u2" type="number" min="0" step="any" inputmode="decimal" value="0"></label><label>Jaar 3<input id="u3" type="number" min="0" step="any" inputmode="decimal" value="6000"></label><label>Jaar 4<input id="u4" type="number" min="0" step="any" inputmode="decimal" value="0"></label><label>Jaar 5<input id="u5" type="number" min="0" step="any" inputmode="decimal" value="18000"></label><label>Jaar 6<input id="u6" type="number" min="0" step="any" inputmode="decimal" value="0"></label><label>Jaar 7<input id="u7" type="number" min="0" step="any" inputmode="decimal" value="0"></label><label>Jaar 8<input id="u8" type="number" min="0" step="any" inputmode="decimal" value="52000"></label><label>Jaar 9<input id="u9" type="number" min="0" step="any" inputmode="decimal" value="0"></label><label>Jaar 10<input id="u10" type="number" min="0" step="any" inputmode="decimal" value="0"></label></div>
+<div id="rfuit" class="uit" aria-live="polite"></div>
+<table class="tab" id="rftab"><thead><tr><th>Jaar</th><th>Storting</th><th>Eindsaldo</th></tr></thead><tbody></tbody></table>
+</form>
+<p class="klein">De invulvelden hebben het voorbeeld van deze pagina als beginwaarde: vervang ze door uw eigen cijfers. De rente wordt berekend over het beginsaldo plus de helft van de storting van dat jaar; geplande uitgaven stijgen met de prijsstijging, in jaar 1 nog niet. De berekening gebeurt in uw browser en er wordt niets verstuurd of opgeslagen. Het is een hulpmiddel, geen advies.</p>
+<script>
+(function(){
+var el=function(i){return document.getElementById(i)};
+var eur=function(x){var r=Math.round(x);return (r<0?'\u2212':'')+'\u20ac '+Math.abs(r).toLocaleString('nl-NL')};
+function num(i){return parseFloat(el(i).value)}
+function rekRF(){
+var b=num('rb'),s=num('rs'),v=num('rv')/100,r=num('rr')/100,p=num('rp')/100,h=num('rh');
+var u=el('rfuit'),tb=el('rftab').tBodies[0];
+var ok=[b,s,v,r,p].every(function(x){return !isNaN(x)});
+var uitg=[];for(var y=1;y<=10;y++){var q=num('u'+y);if(isNaN(q)||q<0){ok=false}uitg.push(q)}
+if(!ok||s<0){u.textContent='Vul alle velden in met getallen (geen negatieve bedragen).';tb.innerHTML='';return;}
+var rows='',min=Infinity,minY=0,saldo=b;
+for(var y=1;y<=10;y++){
+var st=s*Math.pow(1+v,y-1),rente=(saldo+st/2)*r,pl=uitg[y-1]*Math.pow(1+p,y-1);
+saldo=saldo+st+rente-pl;
+if(saldo<min){min=saldo;minY=y}
+rows+='<tr><td>Jaar '+y+'</td><td>'+eur(st)+'</td><td>'+eur(saldo)+'</td></tr>';
+}
+tb.innerHTML=rows;
+var oordeel=min<0?'Het fonds raakt leeg in jaar '+minY+': u moet bijsturen.':'Het fonds blijft in alle tien jaar positief.';
+var t='Laagste stand: <strong>'+eur(min)+'</strong> (jaar '+minY+')<br>'+oordeel;
+if(!isNaN(h)&&h>0){var m=h*0.005;t+='<br>0,5% van de herbouwwaarde: '+eur(m)+' per jaar. Uw storting in jaar 1 is '+(s>=m?'niet lager':'lager')+' dan dat bedrag. Heeft uw VvE een meerjarenonderhoudsplan, kijk dan wat dat plan vraagt.';}
+u.innerHTML=t;
+}
+document.getElementById('rf').addEventListener('input',rekRF);rekRF();
+})();
+</script>
 <h2>Een rekenvoorbeeld</h2>
 <p>Een fictieve VvE heeft een herbouwwaarde van € 1.100.000. De ondergrens van 0,5% is dan € 5.500 per jaar. Het fonds begint met € 38.000; het bestuur stort in jaar 1 € 6.000 en verhoogt dat elk jaar met 2%. De rente is 2% en de prijzen stijgen 3% per jaar. Gepland (in prijzen van nu): schilderwerk € 6.000 in jaar 3, € 18.000 in jaar 5 en dakrenovatie € 52.000 in jaar 8. De uitkomst: het fonds blijft in alle tien jaar positief, maar de laagste stand is € 7.731, direct na het dak in jaar 8. Voorbeeldcijfers: met uw eigen bedragen kan het anders uitpakken.</p>
 <h2>Zo rekent u uw eigen fonds door</h2>
@@ -35,6 +76,6 @@
 </ul>
 <p class="klein">Deze pagina is gemaakt met hulp van AI en nagelezen op volledigheid. Het zijn voorbeelden en geen juridisch advies.</p>
 </main>
-<footer>Klaarwerk Studio · <a href="https://payhip.com/KlaarwerkStudio">payhip.com/KlaarwerkStudio</a> · <a href="/">alle onderwerpen</a></footer>
+<footer>Klaarwerk Studio · <a href="https://payhip.com/KlaarwerkStudio">payhip.com/KlaarwerkStudio</a></footer>
 </body>
 </html>

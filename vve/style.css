@@ -12,3 +12,5 @@ footer{background:var(--sand);padding:22px 20px;text-align:center;font-size:15px
 a{color:var(--teal)}
 .tab{width:100%;border-collapse:collapse;font-size:16px}.tab th,.tab td{border:1px solid #cfd8d5;padding:8px 10px;text-align:left}.tab td+td,.tab th+th{text-align:right}.tab th{background:var(--teal);color:#fff}.tab .tot td{font-weight:600;background:var(--mist)}
 .rk{background:var(--sand);padding:18px 20px;border-radius:8px}.rk label{display:block;margin:10px 0;font-weight:600}.rk input{display:block;width:100%;margin-top:4px;padding:10px;font-size:18px;border:1px solid #b8c4c1;border-radius:6px}.uit{margin-top:14px;padding:14px;background:#fff;border-left:5px solid var(--amber);border-radius:6px}
+
+.rkgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.rkgrid label{margin:6px 0;font-weight:400}#rftab{margin-top:14px;background:#fff}
