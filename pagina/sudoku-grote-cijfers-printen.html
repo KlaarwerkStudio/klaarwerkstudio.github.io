@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sudoku grote cijfers printen: 2 gratis sudoku's op A4</title>
+<meta name="description" content="Twee gratis sudoku's met extra grote cijfers om te printen, een makkelijke en een gemiddelde, elk op een eigen A4. Met uitleg en oplossingen. Fijn voor senioren en beginners.">
+<style>
+  :root{--bg:#F4EFE6;--ink:#1E2326;--teal:#1F4E5A;--terra:#E07A5F;--muted:#5A6064;--card:#ffffff;--opl:#7a8186}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1b2124;--ink:#eef1f2;--teal:#8fc3cc;--terra:#e8957f;--muted:#aab3b8;--card:#242c30;--opl:#9aa3a8}}
+  :root[data-theme="dark"]{--bg:#1b2124;--ink:#eef1f2;--teal:#8fc3cc;--terra:#e8957f;--muted:#aab3b8;--card:#242c30;--opl:#9aa3a8}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Arial,sans-serif;line-height:1.6}
+  main{max-width:680px;margin:0 auto;padding:24px 16px 48px}
+  h1{font-family:Georgia,serif;color:var(--teal);font-size:30px;line-height:1.2;margin:8px 0 12px}
+  h2{font-family:Georgia,serif;color:var(--teal);font-size:21px;margin:28px 0 8px}
+  p,li{font-size:16px}
+  .lead{font-size:18px}
+  .box{background:var(--card);border-radius:12px;padding:16px 18px;margin:16px 0}
+  .btn{display:inline-block;background:var(--terra);color:#fff;text-decoration:none;padding:12px 18px;border-radius:10px;font-weight:600;margin:6px 6px 6px 0}
+  .btn.alt{background:transparent;color:var(--teal);border:2px solid var(--teal)}
+  ul{padding-left:20px}
+  .ai{font-size:14px;color:var(--muted)}
+  footer{margin-top:36px;font-size:14px;color:var(--muted);border-top:1px solid var(--muted);padding-top:12px}
+  a{color:var(--teal)}
+  .puzzel h2{margin-top:4px}
+  .su{border-collapse:collapse;margin:8px auto;background:var(--card);border:3px solid var(--ink)}
+  .su td{width:min(9.4vw,56px);height:min(9.4vw,56px);text-align:center;font:700 min(6.6vw,34px)/1 Arial,sans-serif;border:1px solid #9a948a;padding:0}
+  .su td.rb{border-right:3px solid var(--ink)}
+  .su td.bb{border-bottom:3px solid var(--ink)}
+  .su td.opl{color:var(--opl);font-weight:400}
+  details{margin:12px 0}
+  summary{cursor:pointer;color:var(--teal);font-weight:600}
+  .klein .su td{width:min(9vw,34px);height:min(9vw,34px);font-size:min(5.4vw,20px)}
+  @media print{
+    @page{size:A4;margin:14mm}
+    body{background:#fff;color:#000}
+    .geenprint,footer,details{display:none!important}
+    main{max-width:none;padding:0}
+    .box.puzzel{background:#fff;padding:0;margin:0;break-after:page;page-break-after:always}
+    .box.puzzel:last-of-type{break-after:auto;page-break-after:auto}
+    .su{background:#fff;border:3px solid #000}
+    .su td{width:19mm;height:19mm;font-size:36pt;border:1px solid #777;color:#000}
+    .su td.rb{border-right:3px solid #000}
+    .su td.bb{border-bottom:3px solid #000}
+    h1{display:none}
+    .puzzel h2{color:#000;font-size:20pt;text-align:center}
+    .puzzel p{font-size:14pt}
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="ai geenprint">Klaarwerk Studio · puzzels om te printen</p>
+  <h1>Sudoku grote cijfers printen: 2 gratis sudoku's op A4</h1>
+  <p class="lead geenprint">Hieronder staan twee gratis sudoku's met extra grote cijfers: een makkelijke om in te komen en een gemiddelde voor daarna. Print deze pagina en elke sudoku komt op een eigen A4, groot genoeg om zonder turen te puzzelen. De oplossingen staan onderaan.</p>
+
+  <div class="box puzzel">
+    <h2>Sudoku 1 · makkelijk</h2>
+    <table class="su" aria-label="Sudoku 1, makkelijk">
+<tr><td class=""></td><td class=""></td><td class="rb">6</td><td class="">2</td><td class=""></td><td class="rb"></td><td class=""></td><td class="">1</td><td class="">9</td></tr>
+<tr><td class="">3</td><td class="">7</td><td class="rb">5</td><td class=""></td><td class="">1</td><td class="rb"></td><td class="">4</td><td class="">8</td><td class=""></td></tr>
+<tr><td class="bb"></td><td class="bb">1</td><td class="rb bb">2</td><td class="bb"></td><td class="bb">8</td><td class="rb bb">3</td><td class="bb"></td><td class="bb"></td><td class="bb"></td></tr>
+<tr><td class="">6</td><td class=""></td><td class="rb">3</td><td class="">7</td><td class=""></td><td class="rb">1</td><td class=""></td><td class=""></td><td class=""></td></tr>
+<tr><td class="">1</td><td class="">2</td><td class="rb"></td><td class=""></td><td class=""></td><td class="rb">8</td><td class="">7</td><td class="">3</td><td class=""></td></tr>
+<tr><td class="bb">8</td><td class="bb"></td><td class="rb bb"></td><td class="bb"></td><td class="bb">4</td><td class="rb bb"></td><td class="bb"></td><td class="bb"></td><td class="bb"></td></tr>
+<tr><td class="">2</td><td class="">6</td><td class="rb">1</td><td class="">8</td><td class=""></td><td class="rb"></td><td class="">9</td><td class=""></td><td class=""></td></tr>
+<tr><td class="">7</td><td class=""></td><td class="rb">4</td><td class=""></td><td class=""></td><td class="rb"></td><td class="">8</td><td class=""></td><td class="">3</td></tr>
+<tr><td class="">5</td><td class="">3</td><td class="rb">8</td><td class=""></td><td class=""></td><td class="rb">4</td><td class=""></td><td class="">6</td><td class="">7</td></tr>
+</table>
+    <p>Vul elk leeg vak met een cijfer van 1 tot en met 9. Elk cijfer staat maar één keer in elke rij, elke kolom en elk vak van 3×3.</p>
+  </div>
+
+  <div class="box puzzel">
+    <h2>Sudoku 2 · gemiddeld</h2>
+    <table class="su" aria-label="Sudoku 2, gemiddeld">
+<tr><td class=""></td><td class=""></td><td class="rb"></td><td class=""></td><td class=""></td><td class="rb"></td><td class="">3</td><td class="">5</td><td class=""></td></tr>
+<tr><td class="">5</td><td class=""></td><td class="rb">2</td><td class=""></td><td class="">6</td><td class="rb"></td><td class=""></td><td class=""></td><td class=""></td></tr>
+<tr><td class="bb"></td><td class="bb">1</td><td class="rb bb"></td><td class="bb">7</td><td class="bb"></td><td class="rb bb">8</td><td class="bb"></td><td class="bb">2</td><td class="bb">6</td></tr>
+<tr><td class=""></td><td class=""></td><td class="rb">4</td><td class="">3</td><td class="">2</td><td class="rb"></td><td class="">9</td><td class=""></td><td class="">1</td></tr>
+<tr><td class=""></td><td class="">3</td><td class="rb"></td><td class="">8</td><td class="">9</td><td class="rb">1</td><td class=""></td><td class="">6</td><td class=""></td></tr>
+<tr><td class="bb"></td><td class="bb"></td><td class="rb bb"></td><td class="bb"></td><td class="bb"></td><td class="rb bb">4</td><td class="bb"></td><td class="bb">3</td><td class="bb"></td></tr>
+<tr><td class=""></td><td class=""></td><td class="rb">9</td><td class=""></td><td class="">8</td><td class="rb"></td><td class=""></td><td class="">4</td><td class="">2</td></tr>
+<tr><td class=""></td><td class="">6</td><td class="rb"></td><td class=""></td><td class=""></td><td class="rb">2</td><td class="">7</td><td class=""></td><td class="">5</td></tr>
+<tr><td class=""></td><td class="">2</td><td class="rb">8</td><td class=""></td><td class=""></td><td class="rb">6</td><td class=""></td><td class=""></td><td class=""></td></tr>
+</table>
+    <p>Iets minder cijfers gegeven. Er is precies één oplossing; raden is nooit nodig.</p>
+  </div>
+
+  <p class="geenprint"><strong>Printen:</strong> kies in je browser Afdrukken (Ctrl+P, of Delen &gt; Afdrukken op je telefoon). Zet de schaal op 100%. Je krijgt twee pagina's: op elke pagina één sudoku, zonder de rest van deze website.</p>
+
+  <h2 class="geenprint">Zo los je een sudoku op</h2>
+  <div class="geenprint">
+    <p>Begin bij een rij, kolom of vak waar al veel cijfers staan. Kijk welk cijfer daar nog ontbreekt en of het maar op één plek kan. Werk met potlood en gum, en zet kleine hulpcijfers in de hoek van een vak als je twijfelt.</p>
+  </div>
+
+  <details class="geenprint klein">
+    <summary>Toon de oplossingen</summary>
+    <p>Sudoku 1 (de grijze cijfers waren leeg):</p>
+    <table class="su" aria-label="Oplossing sudoku 1">
+<tr><td class="opl">4</td><td class="opl">8</td><td class="rb">6</td><td class="">2</td><td class="opl">7</td><td class="rb opl">5</td><td class="opl">3</td><td class="">1</td><td class="">9</td></tr>
+<tr><td class="">3</td><td class="">7</td><td class="rb">5</td><td class="opl">6</td><td class="">1</td><td class="rb opl">9</td><td class="">4</td><td class="">8</td><td class="opl">2</td></tr>
+<tr><td class="bb opl">9</td><td class="bb">1</td><td class="rb bb">2</td><td class="bb opl">4</td><td class="bb">8</td><td class="rb bb">3</td><td class="bb opl">5</td><td class="bb opl">7</td><td class="bb opl">6</td></tr>
+<tr><td class="">6</td><td class="opl">4</td><td class="rb">3</td><td class="">7</td><td class="opl">9</td><td class="rb">1</td><td class="opl">2</td><td class="opl">5</td><td class="opl">8</td></tr>
+<tr><td class="">1</td><td class="">2</td><td class="rb opl">9</td><td class="opl">5</td><td class="opl">6</td><td class="rb">8</td><td class="">7</td><td class="">3</td><td class="opl">4</td></tr>
+<tr><td class="bb">8</td><td class="bb opl">5</td><td class="rb bb opl">7</td><td class="bb opl">3</td><td class="bb">4</td><td class="rb bb opl">2</td><td class="bb opl">6</td><td class="bb opl">9</td><td class="bb opl">1</td></tr>
+<tr><td class="">2</td><td class="">6</td><td class="rb">1</td><td class="">8</td><td class="opl">3</td><td class="rb opl">7</td><td class="">9</td><td class="opl">4</td><td class="opl">5</td></tr>
+<tr><td class="">7</td><td class="opl">9</td><td class="rb">4</td><td class="opl">1</td><td class="opl">5</td><td class="rb opl">6</td><td class="">8</td><td class="opl">2</td><td class="">3</td></tr>
+<tr><td class="">5</td><td class="">3</td><td class="rb">8</td><td class="opl">9</td><td class="opl">2</td><td class="rb">4</td><td class="opl">1</td><td class="">6</td><td class="">7</td></tr>
+</table>
+    <p>Sudoku 2:</p>
+    <table class="su" aria-label="Oplossing sudoku 2">
+<tr><td class="opl">8</td><td class="opl">4</td><td class="rb opl">6</td><td class="opl">2</td><td class="opl">1</td><td class="rb opl">9</td><td class="">3</td><td class="">5</td><td class="opl">7</td></tr>
+<tr><td class="">5</td><td class="opl">7</td><td class="rb">2</td><td class="opl">4</td><td class="">6</td><td class="rb opl">3</td><td class="opl">8</td><td class="opl">1</td><td class="opl">9</td></tr>
+<tr><td class="bb opl">9</td><td class="bb">1</td><td class="rb bb opl">3</td><td class="bb">7</td><td class="bb opl">5</td><td class="rb bb">8</td><td class="bb opl">4</td><td class="bb">2</td><td class="bb">6</td></tr>
+<tr><td class="opl">6</td><td class="opl">8</td><td class="rb">4</td><td class="">3</td><td class="">2</td><td class="rb opl">5</td><td class="">9</td><td class="opl">7</td><td class="">1</td></tr>
+<tr><td class="opl">2</td><td class="">3</td><td class="rb opl">7</td><td class="">8</td><td class="">9</td><td class="rb">1</td><td class="opl">5</td><td class="">6</td><td class="opl">4</td></tr>
+<tr><td class="bb opl">1</td><td class="bb opl">9</td><td class="rb bb opl">5</td><td class="bb opl">6</td><td class="bb opl">7</td><td class="rb bb">4</td><td class="bb opl">2</td><td class="bb">3</td><td class="bb opl">8</td></tr>
+<tr><td class="opl">3</td><td class="opl">5</td><td class="rb">9</td><td class="opl">1</td><td class="">8</td><td class="rb opl">7</td><td class="opl">6</td><td class="">4</td><td class="">2</td></tr>
+<tr><td class="opl">4</td><td class="">6</td><td class="rb opl">1</td><td class="opl">9</td><td class="opl">3</td><td class="rb">2</td><td class="">7</td><td class="opl">8</td><td class="">5</td></tr>
+<tr><td class="opl">7</td><td class="">2</td><td class="rb">8</td><td class="opl">5</td><td class="opl">4</td><td class="rb">6</td><td class="opl">1</td><td class="opl">9</td><td class="opl">3</td></tr>
+</table>
+  </details>
+
+  <h2 class="geenprint">90 sudoku's met grote cijfers</h2>
+  <div class="geenprint">
+    <div class="box">
+      <p><strong>Sudoku Grote Cijfers: 90 puzzels om te printen</strong>. Pdf, A4, één sudoku per pagina, 45 makkelijke en 45 gemiddelde, met uitleg, voortgangskaart en alle oplossingen. € 4,95. Met de code WELKOM krijg je tot en met 31 december 20% korting.</p>
+      <a class="btn" href="https://payhip.com/b/MIiW3">Bekijk de 90 sudoku's</a>
+    </div>
+    <p>Liever een boek? Dezelfde soort sudoku's met grote cijfers bestaan ook als paperback op <a href="https://www.amazon.nl/dp/B0HSQPVH68">Amazon.nl</a>.</p>
+  </div>
+
+  <h2 class="geenprint">Ook gratis: woordzoekers in grote letters</h2>
+  <div class="box geenprint">
+    <p>Houd je ook van woordzoekers? Print de <a href="woordzoeker-kerst-printen.html">gratis kerstwoordzoeker</a>, of haal het gratis proefpakket met 5 woordzoekers in grote letters (pdf, 11 pagina's, met oplossingen).</p>
+    <a class="btn alt" href="https://payhip.com/b/xLmhH">Gratis proefpakket</a>
+    <a class="btn alt" href="https://payhip.com/KlaarwerkStudio">Alle producten</a>
+  </div>
+
+  <h2 class="geenprint">Veelgestelde vragen</h2>
+  <div class="geenprint">
+    <p><strong>Zijn deze sudoku's echt gratis?</strong> Ja. Je kunt deze pagina zo vaak printen als je wilt, voor jezelf, de klas of de dagbesteding.</p>
+    <p><strong>Hoe groot zijn de cijfers?</strong> Op A4 is elk vakje bijna 2 centimeter breed en de cijfers zijn bijna 1 centimeter hoog. Dat is fijn voor wie slechter ziet, en voor kinderen die net beginnen.</p>
+    <p><strong>Heeft elke sudoku maar één oplossing?</strong> Ja. Een computerprogramma heeft dat voor beide sudoku's nagerekend.</p>
+  </div>
+
+  <p class="ai geenprint">AI-melding: deze pagina en de sudoku's zijn met hulp van AI gemaakt. De sudoku's zijn door een computerprogramma gemaakt en gecontroleerd: elke sudoku heeft precies één oplossing.</p>
+
+  <footer>Klaarwerk Studio · <a href="https://payhip.com/KlaarwerkStudio">payhip.com/KlaarwerkStudio</a></footer>
+</main>
+</body>
+</html>

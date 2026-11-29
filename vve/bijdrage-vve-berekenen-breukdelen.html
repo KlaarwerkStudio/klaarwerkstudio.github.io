@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VvE-bijdrage berekenen: breukdelen uitgelegd, met voorbeeld</title>
+<meta name="description" content="Hoe berekent u de maandelijkse bijdrage per appartement in een VvE? Zo werken breukdelen, met een rekenvoorbeeld en een gratis blad dat het voor u doet.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="index.html">Klaarwerk Studio</a> &nbsp;·&nbsp; hulpmiddelen voor besturen van VvE's en verenigingen</header>
+<main>
+<h1>VvE-bijdrage berekenen: zo werken breukdelen</h1>
+<p>Elke eigenaar in een VvE betaalt maandelijks een bijdrage aan de gezamenlijke kosten. Hoeveel dat is, hangt af van de begroting en van het aandeel van uw appartement: het breukdeel. Hieronder ziet u hoe u de bijdrage per appartement berekent.</p>
+<h2>Waar vindt u het breukdeel?</h2>
+<p>Een breukdeel staat meestal als breuk, bijvoorbeeld 86/1000: dat appartement draagt 8,6% van de gezamenlijke kosten. Het aandeel van elk appartement staat in de splitsingsakte, soms ook in het reglement. Een VvE kan ook een andere verdeelsleutel gebruiken voor bepaalde kosten, bijvoorbeeld de lift. Gebruik altijd de verdeling die in uw akte of reglement staat; wijkt u daar zonder besluit van af, dan kan dat later tot discussie of een claim leiden.</p>
+<h2>De berekening in drie stappen</h2>
+<ol>
+<li>Neem de totale begroting voor het jaar: de gewone kosten plus de storting in het reservefonds.</li>
+<li>Deel dat bedrag door het totaal aantal breukdelen. Dat is het bedrag per breukdeel.</li>
+<li>Vermenigvuldig met het aantal breukdelen van het appartement en deel door twaalf voor de maandbijdrage.</li>
+</ol>
+<h2>Rekenhulp: uw maandbijdrage</h2>
+<form id="rk" class="rk" onsubmit="return false">
+<label>Gewone kosten per jaar (&euro;) <input id="k1" type="number" min="0" step="any" inputmode="decimal" value="15000"></label>
+<label>Storting in het reservefonds per jaar (&euro;) <input id="k2" type="number" min="0" step="any" inputmode="decimal" value="25000"></label>
+<label>Uw breukdeel: teller <input id="t" type="number" min="0" step="any" inputmode="decimal" value="120"></label>
+<label>Uw breukdeel: noemer (totaal) <input id="n" type="number" min="1" step="any" inputmode="decimal" value="1000"></label>
+<div id="uit" class="uit" aria-live="polite"></div>
+</form>
+<p class="klein">Voorbeeldwaarden: breukdeel 120/1000, gewone kosten &euro; 15.000, reservering &euro; 25.000. Vervang ze door uw eigen cijfers uit de begroting en de splitsingsakte. De berekening gebeurt in uw browser; er wordt niets verstuurd of opgeslagen.</p>
+<script>
+(function(){
+var el=function(i){return document.getElementById(i)};
+var f=function(x){return x.toLocaleString('nl-NL',{minimumFractionDigits:2,maximumFractionDigits:2})};
+function rek(){
+var k1=parseFloat(el('k1').value),k2=parseFloat(el('k2').value),t=parseFloat(el('t').value),n=parseFloat(el('n').value);
+var u=el('uit');
+if(isNaN(k1)||isNaN(k2)||isNaN(t)||isNaN(n)||k1<0||k2<0||t<0||n<=0){u.textContent='Vul alle velden in met een positief getal.';return;}
+if(t>n){u.textContent='De teller kan niet groter zijn dan de noemer.';return;}
+var aand=t/n,jaar=(k1+k2)*aand;
+u.innerHTML='Uw aandeel: <strong>'+(aand*100).toLocaleString('nl-NL',{maximumFractionDigits:3})+'%</strong><br>Per jaar: <strong>&euro; '+f(jaar)+'</strong><br>Per maand: <strong>&euro; '+f(jaar/12)+'</strong>';
+}
+['k1','k2','t','n'].forEach(function(i){el(i).addEventListener('input',rek)});rek();
+})();
+</script>
+<h2>Rekenvoorbeeld</h2>
+<p>Een fictieve VvE heeft 68 breukdelen en een begroting van € 13.600 per jaar. Per breukdeel is dat € 200 (13.600 ÷ 68). Een appartement met 10 breukdelen betaalt dus € 2.000 per jaar, ongeveer € 166,67 per maand. Een appartement met 4 breukdelen betaalt € 800 per jaar, ongeveer € 66,67 per maand. Voorbeeldcijfers: gebruik uw eigen begroting en breukdelen.</p>
+<div class="box"><strong>Let op.</strong> De vergadering van eigenaars stelt de begroting en de bijdrage vast. Heeft u in de akte een afwijkende verdeelsleutel, volg die dan. Deze pagina is geen juridisch advies.</div>
+<h2>Liever dat Excel het doet?</h2>
+<p>Het <a href="https://payhip.com/b/17auM">Bestuurspakket voor VvE's en verenigingen</a> heeft een blad voor de leden en hun breukdelen en een begrotingsblad dat de bijdrage per breukdeel en per appartement zelf uitrekent. &euro; 7,50.</p>
+<p><a href="begroting-vve-maken.html">Begroting VvE maken: stappen en voorbeeld</a> · <a href="reservefonds-vve-berekenen.html">Reservefonds berekenen</a> · <a href="index.html">Alle pagina's</a></p>
+<p class="klein">Deze pagina is gemaakt met hulp van AI en nagelezen op volledigheid. Het zijn voorbeelden en geen juridisch advies.</p>
+</main>
+<footer>Klaarwerk Studio · <a href="https://payhip.com/KlaarwerkStudio">payhip.com/KlaarwerkStudio</a></footer>
+</body>
+</html>
