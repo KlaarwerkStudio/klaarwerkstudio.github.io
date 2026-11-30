@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aanwezigheidslijst leerlingen printen: gratis A4 voor 30 leerlingen</title>
+<meta name="description" content="Gratis aanwezigheidslijst voor de klas: A4 voor 30 leerlingen, per les of per week, met de codes A, L en ✓. Vul de namen hier in en print meteen, of download de pdf.">
+<style>
+  :root{--bg:#F4EFE6;--ink:#1E2326;--teal:#1F4E5A;--terra:#E07A5F;--muted:#5A6064;--card:#ffffff;--geel:#FFF2CC}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1b2124;--ink:#eef1f2;--teal:#8fc3cc;--terra:#e8957f;--muted:#aab3b8;--card:#242c30;--geel:#3a3523}}
+  :root[data-theme="dark"]{--bg:#1b2124;--ink:#eef1f2;--teal:#8fc3cc;--terra:#e8957f;--muted:#aab3b8;--card:#242c30;--geel:#3a3523}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Arial,sans-serif;line-height:1.6}
+  main{max-width:680px;margin:0 auto;padding:24px 16px 48px}
+  h1{font-family:Georgia,serif;color:var(--teal);font-size:30px;line-height:1.2;margin:8px 0 12px}
+  h2{font-family:Georgia,serif;color:var(--teal);font-size:21px;margin:28px 0 8px}
+  p,li{font-size:16px}
+  .lead{font-size:18px}
+  .box{background:var(--card);border-radius:12px;padding:16px 18px;margin:16px 0}
+  .btn{display:inline-block;background:var(--terra);color:#fff;text-decoration:none;padding:12px 18px;border-radius:10px;font-weight:600;margin:6px 6px 6px 0;border:0;font-size:16px;font-family:inherit;cursor:pointer}
+  .btn.alt{background:transparent;color:var(--teal);border:2px solid var(--teal)}
+  ul{padding-left:20px}
+  .ai{font-size:14px;color:var(--muted)}
+  footer{margin-top:36px;font-size:14px;color:var(--muted);border-top:1px solid var(--muted);padding-top:12px}
+  a{color:var(--teal)}
+  img{max-width:100%;height:auto;border-radius:10px;display:block}
+  label{display:block;font-weight:600;margin:10px 0 4px}
+  textarea,input[type=text]{width:100%;box-sizing:border-box;font-size:16px;padding:8px 10px;border-radius:8px;border:1px solid var(--muted);background:var(--geel);color:var(--ink);font-family:inherit}
+  textarea{min-height:170px}
+  .rij{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+  .keus{display:flex;flex-wrap:wrap;gap:4px 18px;margin:4px 0}
+  .keus label{font-weight:400;margin:0}
+  .teller{font-size:14px;color:var(--muted)}
+  .voorbeeld{overflow-x:auto;background:#fff;border-radius:8px;margin-top:12px;padding:8px}
+  .codes{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center}
+  .code{display:inline-block;min-width:26px;text-align:center;border:2px solid var(--ink);border-radius:6px;font-weight:700}
+  /* het blad zelf: altijd zwart op wit, ook in donkere modus */
+  #blad{color:#1E2326;background:#fff;font-family:Inter,Arial,sans-serif;width:186mm;transform-origin:top left}
+  #blad .bk{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #1F4E5A;padding-bottom:2mm}
+  #blad .bt{font-family:Georgia,serif;font-weight:700;color:#1F4E5A;font-size:20pt;line-height:1.1}
+  #blad .bs{font-size:8pt;color:#5A6064}
+  #blad .bc{font-size:8pt;white-space:nowrap}
+  #blad .bc b{display:inline-block;border:1px solid #1E2326;border-radius:3px;padding:0 3px;margin:0 4px 0 9px}
+  #blad table.wk td{height:6.5mm}
+  #blad th{height:6mm}
+  #blad .bv{display:flex;gap:5mm;margin:3mm 0 3mm}
+  #blad .bv div{flex:1;border-bottom:1px solid #1E2326;font-size:8pt;color:#5A6064;padding-top:1mm;min-height:6mm}
+  #blad .bv span{display:block;color:#1E2326;font-size:10pt}
+  #blad table{border-collapse:collapse;width:100%;table-layout:fixed}
+  #blad th,#blad td{border:0.3mm solid #6b7378;font-size:8pt;padding:0 1mm;height:7mm;overflow:hidden;white-space:nowrap}
+  #blad th{background:#ECE6DA;font-weight:600;text-align:center}
+  #blad td.n{text-align:center;color:#5A6064;background:#F6F2EA;width:7mm}
+  #blad td.naam{font-size:9pt;text-overflow:ellipsis}
+  #blad .bf{display:flex;justify-content:space-between;font-size:7pt;color:#5A6064;border-top:1px solid #ccc;margin-top:3mm;padding-top:1mm}
+  @page{size:A4;margin:12mm}
+  @media print{
+    body{background:#fff}
+    main>*{display:none !important}
+    main{padding:0;max-width:none}
+    main>#maak{display:block !important;background:none;padding:0;margin:0}
+    #maak>*{display:none !important}
+    #maak>.voorbeeld{display:block !important;overflow:visible;padding:0;margin:0}
+    #blad{transform:none !important}
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="ai">Klaarwerk Studio · voor docenten</p>
+  <h1>Aanwezigheidslijst leerlingen printen</h1>
+  <p class="lead">Een A4 voor één klas van maximaal 30 leerlingen, per les of per week, met de codes A (afwezig), L (te laat) en ✓ (aanwezig). Vul hieronder de namen in en print hem meteen, of download de lege pdf gratis.</p>
+
+  <section class="box" id="maak">
+    <h2 style="margin-top:4px">Maak je lijst met namen</h2>
+    <div class="keus" role="radiogroup" aria-label="Soort lijst">
+      <label><input type="radio" name="soort" value="les" checked> Per les (14 lessen)</label>
+      <label><input type="radio" name="soort" value="week"> Per week (ma t/m vr, ochtend en middag)</label>
+    </div>
+    <label for="namen">Namen, één per regel (maximaal 30)</label>
+    <textarea id="namen" placeholder="Bijvoorbeeld:&#10;Leerling 1&#10;Leerling 2&#10;Leerling 3" spellcheck="false"></textarea>
+    <div class="teller" id="teller">0 van 30 namen. Leeg laten mag: dan print je een lege lijst.</div>
+    <div class="rij">
+      <div><label for="klas">Klas</label><input type="text" id="klas" maxlength="20"></div>
+      <div><label for="vak" id="vaklabel">Vak</label><input type="text" id="vak" maxlength="24"></div>
+      <div><label for="uur" id="uurlabel">Lesuur</label><input type="text" id="uur" maxlength="20"></div>
+      <div><label for="docent">Docent</label><input type="text" id="docent" maxlength="30"></div>
+    </div>
+    <p style="margin:14px 0 4px"><button class="btn" type="button" id="print">Print de lijst</button></p>
+    <p class="ai">De namen blijven in je browser. Ze worden niet verstuurd en niet bewaard: sluit je deze pagina, dan zijn ze weg. Print op A4, schaal 100%.</p>
+    <div class="voorbeeld" aria-label="Voorbeeld van het blad"><div id="blad"></div></div>
+  </section>
+
+  <h2>Liever de lege pdf?</h2>
+  <p>De lijst is ook een gratis pdf van twee pagina's (per les en per week), voor wie liever met de hand invult of een stapel tegelijk print.</p>
+  <img src="beeld/aanwezigheidslijst-klas.png" width="800" height="750" alt="Twee A4-lijsten: aanwezigheid per les en per week, voor 30 leerlingen, met de codes A, L en vinkje" loading="lazy">
+  <p><a class="btn" href="https://payhip.com/b/fILVd">Gratis pdf downloaden</a></p>
+  <p class="ai">Gratis downloaden via Payhip: je vult alleen een e-mailadres in voor de downloadlink, aanmelden voor nieuws is niet nodig.</p>
+
+  <h2>Per les of per week: welke past bij jou?</h2>
+  <ul>
+    <li><strong>Per les</strong> is voor vakdocenten in het voortgezet onderwijs: één klas, één lesuur, 14 lessen naast elkaar. Bovenaan elke kolom zet je de datum. Eén blad gaat bij twee lessen per week ongeveer zeven weken mee.</li>
+    <li><strong>Per week</strong> is voor de basisschool of een vaste groep: maandag tot en met vrijdag, per ochtend en middag. Elke week een nieuw blad.</li>
+  </ul>
+
+  <h2>Zo gebruik je de codes</h2>
+  <div class="codes">
+    <span class="code">A</span><span>Afwezig. Zet er een kleine letter achter als je weet waarom, bijvoorbeeld z voor ziek.</span>
+    <span class="code">L</span><span>Te laat. Schrijf de minuten erbij als je school dat bijhoudt.</span>
+    <span class="code">✓</span><span>Aanwezig.</span>
+  </div>
+  <p>Vul de lijst meteen aan het begin van de les in. Dan is hij klaar als iemand ernaar vraagt.</p>
+
+  <h2>Wanneer moet de school verzuim melden?</h2>
+  <p>Is een leerling jonger dan 18 jaar minstens 16 uur zonder geldige reden afwezig in 4 aaneengesloten schoolweken, dan moet de school dat volgens de Leerplichtwet melden bij DUO. Vakantiedagen tellen niet mee. Voor leerlingen van 18 jaar en ouder gelden andere afspraken. Een papieren lijst helpt je om het bij te houden; de melding zelf doet de school, meestal via de leerlingadministratie. Volg altijd de afspraken van je eigen school.</p>
+  <p class="ai">Dit is uitleg, geen juridisch advies. Bron: DUO, "Soorten verzuim" (zie onderaan).</p>
+
+  <h2>Printen zonder gedoe</h2>
+  <ul>
+    <li>Kies A4 en schaal 100% (niet "aanpassen aan pagina"), dan passen alle 30 regels op één blad.</li>
+    <li>Zwart-wit printen gaat goed: de lijnen en codes blijven leesbaar.</li>
+    <li>Een lijst met namen bevat persoonsgegevens. Laat hem niet open liggen en gooi hem weg zoals je school dat wil.</li>
+  </ul>
+
+  <h2>Een heel schooljaar bijhouden?</h2>
+  <p>In de <a href="lesplanner-voor-docenten.html">Lesplanner voor docenten</a> (€ 4,95) zit aanwezigheid voor 30 leerlingen over 40 weken, naast 40 weekpagina's, een jaarkalender, een toetsoverzicht en een plattegrond van de klas.</p>
+  <p><a class="btn alt" href="https://payhip.com/b/TUw4f">Bekijk de lesplanner</a></p>
+
+  <h2>Bronnen</h2>
+  <ul>
+    <li>DUO, Soorten verzuim (16 uur in 4 weken): <a href="https://duo.nl/zakelijk/verzuim/soorten-verzuim.jsp">duo.nl/zakelijk/verzuim/soorten-verzuim.jsp</a></li>
+    <li>Leerplichtwet 1969: <a href="https://wetten.overheid.nl/BWBR0002628/">wetten.overheid.nl/BWBR0002628</a></li>
+  </ul>
+
+  <p class="ai">Deze pagina en de lijsten zijn gemaakt met hulp van AI (Claude) en nagekeken op maten en tekst. Opmerking of fout gezien? Laat het weten via de winkel.</p>
+  <footer>Klaarwerk Studio · <a href="https://payhip.com/KlaarwerkStudio">payhip.com/KlaarwerkStudio</a></footer>
+</main>
+<script>
+(function(){
+  var MAX=30, $=function(id){return document.getElementById(id)};
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function soort(){return document.querySelector('input[name=soort]:checked').value}
+  function namen(){return $('namen').value.split(/\r?\n/).map(function(s){return s.trim()}).filter(Boolean).slice(0,MAX)}
+  function bouw(){
+    var w=soort()==='week', n=namen(), alle=$('namen').value.split(/\r?\n/).filter(function(s){return s.trim()}).length;
+    $('teller').textContent=n.length+' van 30 namen'+(alle>MAX?' (alleen de eerste 30 komen op het blad)':'')+'. Leeg laten mag: dan print je een lege lijst.';
+    $('vaklabel').textContent=w?'Week':'Vak'; $('uurlabel').textContent=w?'Groep of lokaal':'Lesuur';
+    var h='<div class="bk"><div><div class="bt">Aanwezigheidslijst per '+(w?'week':'les')+'</div><div class="bs">'+(w?'1 klas · 30 leerlingen · maandag tot en met vrijdag, per dagdeel':'1 klas · 1 lesuur · 30 leerlingen · 14 lessen op één blad')+'</div></div>'+
+      '<div class="bc"><b>A</b>afwezig<b>L</b>te laat<b>✓</b>aanwezig</div></div>';
+    var v=[['Klas',$('klas').value],[w?'Week':'Vak',$('vak').value],[w?'Groep of lokaal':'Lesuur',$('uur').value],['Docent',$('docent').value]];
+    h+='<div class="bv">'+v.map(function(x){return '<div>'+x[0]+'<span>'+esc(x[1])+'&nbsp;</span></div>'}).join('')+'</div>';
+    var c=w?10:14, kol='<col style="width:7mm"><col style="width:48mm">'; for(var i=0;i<c;i++)kol+='<col>';
+    h+='<table'+(w?' class="wk"':'')+'><colgroup>'+kol+'</colgroup><thead>';
+    if(w){
+      h+='<tr><th rowspan="2">#</th><th rowspan="2" style="text-align:left">Naam leerling</th>'+['ma','di','wo','do','vr'].map(function(d){return '<th colspan="2">'+d+'</th>'}).join('')+'</tr><tr>';
+      for(i=0;i<5;i++)h+='<th style="font-weight:400;font-size:6.5pt">ochtend</th><th style="font-weight:400;font-size:6.5pt">middag</th>';
+      h+='</tr>';
+    }else{
+      h+='<tr><th>#</th><th style="text-align:left">Naam leerling<br><span style="font-weight:400;font-size:6.5pt">datum van de les →</span></th>';
+      for(i=0;i<c;i++)h+='<th></th>';
+      h+='</tr>';
+    }
+    h+='</thead><tbody>';
+    for(var r=0;r<MAX;r++){h+='<tr><td class="n">'+(r+1)+'</td><td class="naam">'+esc(n[r]||'')+'</td>';for(i=0;i<c;i++)h+='<td></td>';h+='</tr>'}
+    h+='</tbody></table><div class="bf"><span>Klaarwerk Studio · payhip.com/KlaarwerkStudio</span><span>Gemaakt met hulp van AI (Claude)</span></div>';
+    $('blad').innerHTML=h; schaal();
+  }
+  function schaal(){
+    var b=$('blad'), box=b.parentNode; b.style.transform='none'; box.style.height='';
+    var bw=b.offsetWidth, aw=box.clientWidth-16;
+    if(aw>0&&bw>aw){var f=aw/bw; b.style.transform='scale('+f+')'; box.style.height=(b.offsetHeight*f+16)+'px'}
+  }
+  ['namen','klas','vak','uur','docent'].forEach(function(id){$(id).addEventListener('input',bouw)});
+  Array.prototype.forEach.call(document.querySelectorAll('input[name=soort]'),function(r){r.addEventListener('change',bouw)});
+  window.addEventListener('resize',schaal);
+  window.addEventListener('beforeprint',function(){$('blad').style.transform='none'; $('blad').parentNode.style.height=''});
+  window.addEventListener('afterprint',schaal);
+  $('print').addEventListener('click',function(){window.print()});
+  bouw();
+})();
+</script>
+<script data-goatcounter="https://klaarwerkstudio.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
