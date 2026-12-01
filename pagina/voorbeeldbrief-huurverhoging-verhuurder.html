@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voorbeeldbrief huurverhoging voor verhuurders: invullen en printen</title>
+<meta name="description" content="Voorbeeldbrief voor een huurverhoging: vul de gegevens in, de nieuwe huur wordt berekend en u print de brief. Met de termijnen (twee maanden vooraf), de maxima voor 2026 en wat voor 2027 nog niet bekend is. Voor kleine verhuurders.">
+<style>
+  :root{--bg:#F5F1E9;--ink:#1d2733;--navy:#17324d;--accent:#b85a14;--muted:#566272;--card:#ffffff;--geel:#fff4d6;--ok:#1f6b3a;--let:#8a4b00}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#14202c;--ink:#eef1f4;--navy:#9cc3e8;--accent:#f0a068;--muted:#aab4c0;--card:#1d2c3b;--geel:#3a3523;--ok:#7fd49b;--let:#f0b86a}}
+  :root[data-theme="dark"]{--bg:#14202c;--ink:#eef1f4;--navy:#9cc3e8;--accent:#f0a068;--muted:#aab4c0;--card:#1d2c3b;--geel:#3a3523;--ok:#7fd49b;--let:#f0b86a}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Arial,sans-serif;line-height:1.6}
+  main{max-width:680px;margin:0 auto;padding:24px 16px 48px}
+  h1{font-family:Georgia,serif;color:var(--navy);font-size:30px;line-height:1.2;margin:8px 0 12px}
+  h2{font-family:Georgia,serif;color:var(--navy);font-size:21px;margin:28px 0 8px}
+  p,li{font-size:16px}
+  .lead{font-size:18px}
+  .box{background:var(--card);border-radius:12px;padding:16px 18px;margin:16px 0}
+  .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:12px 18px;border-radius:10px;font-weight:600;margin:6px 6px 6px 0}
+  .btn.alt{background:transparent;color:var(--navy);border:2px solid var(--navy)}
+  ul{padding-left:20px}
+  .ai{font-size:14px;color:var(--muted)}
+  footer{margin-top:36px;font-size:14px;color:var(--muted);border-top:1px solid var(--muted);padding-top:12px}
+  a{color:var(--navy)}
+  label{display:block;font-weight:600;margin:10px 0 4px}
+  input[type=number]{width:100%;box-sizing:border-box;font-size:20px;padding:10px 12px;border-radius:8px;border:1px solid var(--muted);background:var(--geel);color:var(--ink)}
+  .uitkomst{margin-top:14px;padding:14px;border-radius:10px;background:var(--bg)}
+  .getal{font-family:Georgia,serif;font-size:28px;font-weight:700;color:var(--navy);line-height:1.2}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th,td{padding:6px 4px;border-bottom:1px solid rgba(86,98,114,.3);text-align:left;vertical-align:top}
+  td.r,th.r{text-align:right;white-space:nowrap}
+  .st{font-size:12px;font-weight:700;letter-spacing:.03em;padding:2px 6px;border-radius:6px;border:1px solid currentColor;white-space:nowrap}
+  .vast{color:var(--ok)} .nog{color:var(--let)}
+  .let{color:var(--let);font-weight:600}
+  .tabwrap{overflow-x:auto}
+  input[type=text],input[type=date],select{width:100%;box-sizing:border-box;font-size:17px;padding:9px 11px;border-radius:8px;border:1px solid var(--muted);background:var(--geel);color:var(--ink);font-family:inherit}
+  .rij{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:520px){.rij{grid-template-columns:1fr}}
+  #brief{background:#fff;color:#111;border-radius:6px;padding:22px 22px;margin-top:14px;font-family:Georgia,serif;font-size:15px;line-height:1.55}
+  #brief p{font-size:15px;margin:0 0 10px}
+  .waar{font-size:14px;margin:8px 0;padding:8px 10px;border-radius:8px;background:var(--geel);color:var(--ink)}
+  .waar.w{border-left:4px solid var(--accent)}
+  @media print{body{background:#fff}main>*:not(#printdeel){display:none!important}#printdeel>*:not(#brief){display:none!important}#brief{margin:0;padding:0;border-radius:0}main{padding:0;max-width:none}}
+</style>
+</head>
+<body>
+<main>
+  <p class="ai">Klaarwerk Studio · huurregels</p>
+  <h1>Voorbeeldbrief huurverhoging: invullen en printen</h1>
+  <p class="lead">Vul de gegevens in. De nieuwe huur wordt berekend en de brief staat direct klaar om te printen. Eronder staat wat u moet weten over termijnen en maxima.</p>
+
+  <div class="box" id="formulier">
+    <div class="rij"><div><label for="vn">Uw naam (verhuurder)</label><input id="vn" type="text" autocomplete="off"></div><div><label for="va">Uw adres</label><input id="va" type="text" autocomplete="off"></div></div>
+    <div class="rij"><div><label for="hn">Naam huurder</label><input id="hn" type="text" autocomplete="off"></div><div><label for="wa">Adres van de woning</label><input id="wa" type="text" autocomplete="off"></div></div>
+    <div class="rij"><div><label for="hu">Geldende kale huur per maand (€)</label><input id="hu" type="text" inputmode="decimal" placeholder="bijvoorbeeld 1000" autocomplete="off"></div><div><label for="pc">Voorgestelde verhoging (%)</label><input id="pc" type="text" inputmode="decimal" placeholder="bijvoorbeeld 4,1" autocomplete="off"></div></div>
+    <div class="rij"><div><label for="sg">Soort huur</label><select id="sg"><option value="sociale huur">Sociale huur</option><option value="middenhuur">Middenhuur</option><option value="vrije sector">Vrije sector</option></select></div><div><label for="ig">Ingangsdatum</label><input id="ig" type="date"></div></div>
+    <div class="rij"><div><label for="pl">Plaats</label><input id="pl" type="text" autocomplete="off"></div><div><label for="dt">Datum van de brief</label><input id="dt" type="date"></div></div>
+    <div id="meld" aria-live="polite"></div>
+    <button class="btn" type="button" id="print">Brief printen</button>
+    <p class="ai">Alles gebeurt in uw eigen browser. Er wordt niets verstuurd of bewaard.</p>
+  </div>
+
+  <div id="printdeel">
+  <div id="brief" aria-label="Voorbeeldbrief"></div>
+  </div>
+
+  <h2>Hoeveel mag de huur omhoog?</h2>
+  <p class="let">Stand 1 december 2026: de maximale huurverhoging voor 2027 is nog niet officieel bekend. Reken niet op een percentage voor 2027 voordat de overheid het aankondigt.</p>
+  <p>Ter vergelijking, de maxima voor 2026 (Rijksoverheid, 15 december 2025):</p>
+  <div class="tabwrap"><table aria-label="Maxima 2026">
+    <tr><th>Soort huur</th><th class="r">Maximum 2026</th></tr>
+    <tr><td>Sociale huur, per 1 juli 2026</td><td class="r">4,1%</td></tr>
+    <tr><td>Middenhuur, per 1 januari 2026</td><td class="r">6,1%</td></tr>
+    <tr><td>Vrije sector, per 1 januari 2026</td><td class="r">4,4%</td></tr>
+  </table></div>
+  <ul>
+    <li>Een huurverhoging mag maximaal één keer per jaar.</li>
+    <li>Vraagt u meer dan het maximum, dan geldt toch het maximum.</li>
+    <li>Vrije sector: alleen toegestaan als het huurcontract een jaarlijkse verhoging toelaat. Staat daar niets over, dan mag u de huur niet verhogen.</li>
+    <li>Middenhuur: de nieuwe huur mag niet boven de maximale huur voor het aantal punten van de woning uitkomen.</li>
+  </ul>
+
+  <h2>Wanneer en hoe: het voorstel</h2>
+  <p>Dit is de procedure voor reguliere (sociale) huur volgens de Huurcommissie.</p>
+  <ul>
+    <li><strong>Schriftelijk, minstens twee maanden vóór de ingangsdatum.</strong> Wilt u de huur per 1 juli verhogen, dan moet het voorstel de huurder uiterlijk 1 mei hebben bereikt.</li>
+    <li>Zet erin: de geldende kale huur, het percentage en/of bedrag, de nieuwe kale huur, de ingangsdatum en uitleg over de bezwaarprocedure.</li>
+    <li>De huurder kan vóór de ingangsdatum schriftelijk bezwaar maken. Maakt de huurder bezwaar, dan moet u binnen zes weken na de voorgestelde ingangsdatum de Huurcommissie om een uitspraak vragen. Doet u dat niet of te laat, dan blijft de oude huur gelden.</li>
+    <li>Verstuur het voorstel zo dat u kunt bewijzen dat de huurder het op tijd kreeg, en bewaar een kopie.</li>
+  </ul>
+  <div class="tabwrap"><table aria-label="Kalender voor een verhoging per 1 juli">
+    <tr><th>Uiterlijk</th><th>Wat</th></tr>
+    <tr><td>1 mei</td><td>Voorstel is bij de huurder</td></tr>
+    <tr><td>30 juni</td><td>Laatste dag voor bezwaar van de huurder</td></tr>
+    <tr><td>1 juli</td><td>Ingangsdatum van de verhoging</td></tr>
+    <tr><td>12 augustus</td><td>Bij bezwaar: uiterlijk zes weken na de ingangsdatum de Huurcommissie om een uitspraak vragen</td></tr>
+  </table></div>
+
+  <h2>Wat niet bevestigd is</h2>
+  <p><span class="st nog">NIET BEVESTIGD</span> Op een officiële pagina hebben wij niet kunnen bevestigen of exact dezelfde procedure en termijn gelden voor middenhuur en vrije sector. Voor de vrije sector noemt de Huurcommissie bij een verhoging op basis van een huurverhogingsbeding geen vaste aankondigingstermijn; een huurder kan tot vier maanden na de verhogingsdatum de Huurcommissie vragen de verhoging te beoordelen. Het veiligst is daarom ook bij middenhuur en vrije sector: schriftelijk, ruim minstens twee maanden vooraf, en met het contractbeding erbij.</p>
+
+  <h2>Alles in één gids</h2>
+  <div class="box">
+    <strong>Gratis A4: de huurgrenzen en wat vaststaat.</strong><br>
+    <a class="btn" href="https://payhip.com/b/qpGt1">Gratis A4 downloaden</a>
+    <p>In de gids <em>Huurregels 2027 voor kleine verhuurders</em> (€ 9) staat deze brief ook als bewerkbaar Word-bestand, met rekenvoorbeelden per soort huur en een Excel-rekenhulp. Gratis updates bij wetswijziging tot 31 december 2027.</p>
+    <a class="btn alt" href="https://payhip.com/b/ScEpP">Bekijk de gids</a>
+  </div>
+
+  <h2>Wat deze pagina niet doet</h2>
+  <ul>
+    <li>Ze controleert niet of uw percentage onder het wettelijk maximum blijft, en ook niet of uw huurcontract de verhoging toelaat.</li>
+    <li>De brief is een startpunt. Past u hem aan op uw huurcontract, controleer dan de bezwaarprocedure en de actuele termijnen bij de Huurcommissie.</li>
+    <li>Geen juridisch advies. Voor een bindende uitspraak: de Huurcommissie, uw gemeente of een jurist.</li>
+  </ul>
+
+  <p class="ai">Bronnen: Huurcommissie, "Reguliere huurverhoging" (<a href="https://www.huurcommissie.nl">huurcommissie.nl</a>); Rijksoverheid, <a href="https://www.rijksoverheid.nl/ministeries/ministerie-van-volkshuisvesting-en-ruimtelijke-ordening/nieuws/2025/12/15/maximale-huurverhoging-2026-in-sociale-sector-41-middenhuur-61-en-vrije-sector-44">maximale huurverhoging 2026</a> (15 december 2025) en <a href="https://www.rijksoverheid.nl/onderwerpen/woning-huren/vraag-en-antwoord/welke-regels-gelden-er-voor-een-huurverhoging">welke regels gelden er voor een huurverhoging</a>. Stand van de gegevens: 1 december 2026.</p>
+  <p class="ai">Deze pagina en de brief zijn gemaakt met hulp van AI (Claude). De rekenhulp is met testgevallen gecontroleerd.</p>
+  <footer>Klaarwerk Studio · <a href="https://payhip.com/KlaarwerkStudio">payhip.com/KlaarwerkStudio</a></footer>
+</main>
+<script>
+(function(){
+  function num(s){s=String(s||'').trim().replace(/\s/g,'');if(s.indexOf(',')>=0){s=s.replace(/\./g,'').replace(',','.');}else if(/^\d{1,3}(\.\d{3})+$/.test(s)){s=s.replace(/\./g,'');}var x=parseFloat(s);return isFinite(x)?x:NaN;}
+  function eur(x){return x.toLocaleString('nl-NL',{style:'currency',currency:'EUR'});}
+  function pct(x){return String(Math.round(x*100)/100).replace('.',',');}
+  function datum(s){if(!s)return '';var d=new Date(s+'T12:00:00');return isNaN(d)?'':d.toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'});}
+  function leeg(s,ph){return s&&s.trim()?esc(s.trim()):'<span style="background:#fff2cc;padding:0 3px">['+ph+']</span>';}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function bereken(huur,p){var nieuw=Math.round(huur*(1+p/100)*100)/100;return {nieuw:nieuw,extra:Math.round((nieuw-huur)*100)/100};}
+  function minTweeMaanden(brief,ingang){if(!brief||!ingang)return null;var b=new Date(brief+'T12:00:00'),i=new Date(ingang+'T12:00:00');var g=new Date(b.getTime());g.setMonth(g.getMonth()+2);return i>=g;}
+  if(typeof module!=='undefined'){module.exports={bereken:bereken,minTweeMaanden:minTweeMaanden,num:num};return;}
+  var $=function(id){return document.getElementById(id);};
+  var vandaag=new Date();var iso=vandaag.getFullYear()+'-'+String(vandaag.getMonth()+1).padStart(2,'0')+'-'+String(vandaag.getDate()).padStart(2,'0');
+  $('dt').value=iso;
+  function toon(){
+    var huur=num($('hu').value),p=num($('pc').value),sg=$('sg').value,ig=$('ig').value,dt=$('dt').value;
+    var ok=isFinite(huur)&&isFinite(p)&&huur>0&&p>=0;
+    var r=ok?bereken(huur,p):null;
+    var jaar=ig?ig.slice(0,4):'[jaar]';
+    var m='';
+    var t2=minTweeMaanden(dt,ig);
+    if(t2===false)m+='<div class="waar w">De ingangsdatum ligt minder dan twee maanden na de datum van de brief. Het voorstel moet minstens twee maanden vóór de ingangsdatum bij de huurder zijn.</div>';
+    if(ok&&p>10)m+='<div class="waar w">Dit percentage ligt ver boven de maxima van 2026 (4,1% tot 6,1%). Controleer het wettelijk maximum.</div>';
+    $('meld').innerHTML=m;
+    var h='<p>'+leeg($('vn').value,'Naam verhuurder')+'<br>'+leeg($('va').value,'Adres verhuurder')+'<br>'+leeg($('pl').value,'Plaats')+', '+(datum(dt)||'[datum]')+'</p>'+
+    '<p>Aan: '+leeg($('hn').value,'Naam huurder')+'<br><strong>Betreft: voorstel tot huurverhoging per '+(datum(ig)||'[ingangsdatum, minstens twee maanden na de verzenddatum]')+'</strong></p>'+
+    '<p>Geachte '+leeg($('hn').value,'naam huurder')+',</p>'+
+    '<p>Hierbij doe ik u een voorstel tot verhoging van de huur van de woning aan '+leeg($('wa').value,'adres woning')+'.</p>'+
+    '<p>Geldende kale huur per maand: '+(ok?eur(huur):'€ [bedrag]')+'<br>Voorgestelde verhoging: '+(ok?pct(p)+'% ('+eur(r.extra)+' per maand)':'[percentage] % (€ [bedrag] per maand)')+'<br>Nieuwe kale huur per maand: '+(ok?eur(r.nieuw):'€ [bedrag]')+'<br>Ingangsdatum: '+(datum(ig)||'[datum]')+'</p>'+
+    '<p>Het voorgestelde percentage is niet hoger dan het wettelijk maximum voor '+esc(sg)+' in '+esc(jaar)+'.</p>'+
+    '<p>Bent u het niet eens met dit voorstel? Dan kunt u daarover vóór '+(datum(ig)||'[ingangsdatum]')+' schriftelijk bezwaar bij mij maken. Ik wijs dit bezwaar niet zelf af; kan ik uw bezwaar niet wegnemen, dan leg ik het voor aan de Huurcommissie. Maakt u geen bezwaar en betaalt u de nieuwe huur, dan stemt u in met de verhoging.</p>'+
+    '<p>Informatie over de Huurcommissie vindt u op www.huurcommissie.nl.</p>'+
+    '<p>Met vriendelijke groet,<br><br><br>'+leeg($('vn').value,'Naam en handtekening')+'</p>';
+    $('brief').innerHTML=h;
+  }
+  ['vn','va','hn','wa','hu','pc','sg','ig','pl','dt'].forEach(function(id){$(id).addEventListener('input',toon);$(id).addEventListener('change',toon);});
+  $('print').addEventListener('click',function(){window.print();});
+  toon();
+})();
+</script>
+<script data-goatcounter="https://klaarwerkstudio.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
