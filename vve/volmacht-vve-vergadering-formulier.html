@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volmacht VvE-vergadering: formulier om in te vullen en te printen</title>
+<meta name="description" content="Een volmachtformulier voor de vergadering van eigenaars of ledenvergadering: invullen op het scherm, printen en ondertekenen. Met uitleg over wat erop hoort en waar u op moet letten.">
+<link rel="stylesheet" href="style.css">
+<style>
+.formulier{border:2px solid var(--teal);border-radius:8px;padding:18px 20px;background:#fff;margin:16px 0}
+.formulier h2{margin-top:0}
+.formulier label{display:block;margin:12px 0;font-weight:600}
+.formulier input[type=text]{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:8px 2px;font-size:17px;border:0;border-bottom:1.5px solid #6b7b7d;background:transparent;border-radius:0}
+.formulier .keuze{display:block;margin:8px 0;font-weight:400}
+.formulier .keuze input{margin-right:8px}
+.knop{display:inline-block;background:var(--amber);color:var(--ink);font-size:18px;font-weight:700;padding:12px 24px;border:0;border-radius:40px;cursor:pointer}
+@media print{header,footer,main>*:not(.formulier){display:none!important}.formulier{border:0;padding:0}body{background:#fff}.formulier input[type=text]{font-size:14pt;padding:10pt 0}}
+</style>
+</head>
+<body>
+<header><a href="index.html">Klaarwerk Studio</a> &nbsp;·&nbsp; hulpmiddelen voor besturen van VvE's en verenigingen</header>
+<main>
+<h1>Volmacht VvE-vergadering: formulier om in te vullen en te printen</h1>
+<p>Kunt u niet naar de vergadering van eigenaars (bij een vereniging: de ledenvergadering)? Dan kunt u iemand machtigen om namens u aanwezig te zijn en te stemmen. Hieronder staat een volmachtformulier dat u op het scherm invult en print. Er wordt niets verstuurd of opgeslagen: alles blijft in uw browser.</p>
+
+<div class="formulier" id="formulier">
+<h2>Volmacht voor de vergadering van eigenaars</h2>
+<label>Ondergetekende (naam eigenaar of lid)<input type="text" id="f1"></label>
+<label>Adres of appartementsnummer<input type="text" id="f2"></label>
+<label>verleent hierbij volmacht aan (naam gemachtigde)<input type="text" id="f3"></label>
+<label>om mij te vertegenwoordigen en namens mij te stemmen op de vergadering van (datum, tijd en plaats)<input type="text" id="f4"></label>
+<label>van (naam van de VvE of vereniging)<input type="text" id="f5"></label>
+<span class="keuze"><label style="font-weight:400;margin:6px 0"><input type="checkbox"> Voor alle agendapunten</label></span>
+<span class="keuze"><label style="font-weight:400;margin:6px 0"><input type="checkbox"> Alleen voor de agendapunten (nummers):</label></span>
+<label><input type="text" id="f6"></label>
+<label>Stemadvies, als u dat wilt meegeven (optioneel)<input type="text" id="f7"></label>
+<label>Plaats en datum<input type="text" id="f8"></label>
+<label>Handtekening (na het printen)<input type="text" id="f9" disabled style="padding:26px 0"></label>
+</div>
+
+<p><button class="knop" type="button" onclick="window.print()">Dit formulier printen</button></p>
+<p class="klein">Bij het printen komt alleen het formulier op papier. Liever een bewerkbaar Word-bestand met ook de uitnodiging en agenda? Zie onderaan.</p>
+
+<h2>Wat hoort er op een volmacht?</h2>
+<ol>
+<li><strong>Wie machtigt:</strong> uw naam en uw appartement of lidnummer.</li>
+<li><strong>Wie de volmacht krijgt:</strong> de naam van de gemachtigde.</li>
+<li><strong>Voor welke vergadering:</strong> datum, tijd en plaats, zodat de volmacht niet voor altijd geldt.</li>
+<li><strong>Waarvoor:</strong> alle agendapunten of alleen bepaalde punten.</li>
+<li><strong>Een stemadvies:</strong> optioneel; u geeft aan wat u wilt dat de gemachtigde vindt.</li>
+<li><strong>Plaats en datum</strong> van ondertekenen.</li>
+<li><strong>Uw handtekening.</strong> Zonder handtekening is een schriftelijke volmacht meestal niet bruikbaar.</li>
+</ol>
+<div class="box"><strong>Let op.</strong> Of een volmacht schriftelijk moet zijn, hoeveel volmachten één persoon mag hebben en tot wanneer u de volmacht moet inleveren, staat in uw splitsingsreglement, statuten of akte. Controleer dat altijd; deze pagina geeft een voorbeeld en geen juridisch advies.</div>
+
+<h2>Tips voor de secretaris</h2>
+<ul>
+<li>Stuur het formulier mee met de uitnodiging, zodat niemand ernaar hoeft te vragen.</li>
+<li>Noteer bij de presentielijst wie met een volmacht aanwezig is en voor wie.</li>
+<li>Bewaar de volmachten bij de notulen.</li>
+</ul>
+
+<h2>Liever in Word, met uitnodiging en agenda erbij?</h2>
+<p>Het gratis Word-sjabloon heeft de uitnodiging, de tien agendapunten en dit volmachtformulier in twee pagina's. <a class="cta" href="https://payhip.com/b/sKHye">Gratis Word-sjabloon downloaden</a></p>
+<p><a href="uitnodiging-ledenvergadering-vve.html">Uitnodiging ledenvergadering: voorbeeld en agenda</a> · <a href="notulen-ledenvergadering-vve-voorbeeld.html">Notulen voorbeeld</a> · <a href="index.html">Alle pagina's</a></p>
+<p class="klein">Deze pagina is gemaakt met hulp van AI en nagelezen op volledigheid. Het zijn voorbeelden en geen juridisch advies.</p>
+</main>
+<footer>Klaarwerk Studio · <a href="https://payhip.com/KlaarwerkStudio">payhip.com/KlaarwerkStudio</a></footer>
+<script data-goatcounter="https://klaarwerkstudio.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
