@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maximale huur 2027 per punt: tabel en rekenhulp (40 tot 250 punten)</title>
+<meta name="description" content="Wat is de maximale huur bij uw puntenaantal per 1 januari 2027? Vul uw punten in, of uw huur en zie hoeveel punten daarvoor nodig zijn. Met de volledige officiële tabel van 40 tot en met 250 punten.">
+<style>
+  :root{--bg:#F5F1E9;--ink:#1d2733;--navy:#17324d;--accent:#b85a14;--muted:#566272;--card:#ffffff;--geel:#fff4d6;--ok:#1f6b3a;--let:#8a4b00}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#14202c;--ink:#eef1f4;--navy:#9cc3e8;--accent:#f0a068;--muted:#aab4c0;--card:#1d2c3b;--geel:#3a3523;--ok:#7fd49b;--let:#f0b86a}}
+  :root[data-theme="dark"]{--bg:#14202c;--ink:#eef1f4;--navy:#9cc3e8;--accent:#f0a068;--muted:#aab4c0;--card:#1d2c3b;--geel:#3a3523;--ok:#7fd49b;--let:#f0b86a}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Arial,sans-serif;line-height:1.6}
+  main{max-width:680px;margin:0 auto;padding:24px 16px 48px}
+  h1{font-family:Georgia,serif;color:var(--navy);font-size:30px;line-height:1.2;margin:8px 0 12px}
+  h2{font-family:Georgia,serif;color:var(--navy);font-size:21px;margin:28px 0 8px}
+  p,li{font-size:16px}
+  .lead{font-size:18px}
+  .box{background:var(--card);border-radius:12px;padding:16px 18px;margin:16px 0}
+  .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:12px 18px;border-radius:10px;font-weight:600;margin:6px 6px 6px 0}
+  .btn.alt{background:transparent;color:var(--navy);border:2px solid var(--navy)}
+  ul{padding-left:20px}
+  .ai{font-size:14px;color:var(--muted)}
+  footer{margin-top:36px;font-size:14px;color:var(--muted);border-top:1px solid var(--muted);padding-top:12px}
+  a{color:var(--navy)}
+  label{display:block;font-weight:600;margin:10px 0 4px}
+  input[type=number]{width:100%;box-sizing:border-box;font-size:20px;padding:10px 12px;border-radius:8px;border:1px solid var(--muted);background:var(--geel);color:var(--ink)}
+  .uitkomst{margin-top:14px;padding:14px;border-radius:10px;background:var(--bg)}
+  .getal{font-family:Georgia,serif;font-size:28px;font-weight:700;color:var(--navy);line-height:1.2}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th,td{padding:6px 4px;border-bottom:1px solid rgba(86,98,114,.3);text-align:left;vertical-align:top}
+  td.r,th.r{text-align:right;white-space:nowrap}
+  .st{font-size:12px;font-weight:700;letter-spacing:.03em;padding:2px 6px;border-radius:6px;border:1px solid currentColor;white-space:nowrap}
+  .vast{color:var(--ok)} .nog{color:var(--let)}
+  .let{color:var(--let);font-weight:600}
+  .tabwrap{overflow-x:auto}
+  details{background:var(--card);border-radius:12px;padding:12px 18px;margin:16px 0}
+  summary{cursor:pointer;font-weight:600;color:var(--navy)}
+  tr.s-midden td{background:rgba(184,90,20,.07)}
+  tr.s-vrij td{color:var(--muted)}
+  tr.hit td{outline:2px solid var(--accent);font-weight:700}
+</style>
+</head>
+<body>
+<main>
+  <p class="ai">Klaarwerk Studio · huurregels 2027</p>
+  <h1>Maximale huur 2027 per punt: tabel en rekenhulp</h1>
+  <p class="lead">Hoeveel huur mag er per 1 januari 2027 gevraagd worden bij uw aantal punten? Vul de punten in en zie het bedrag uit de officiële tabel. Of vul uw huur in en zie hoeveel punten daarvoor nodig zijn.</p>
+
+  <div class="box" id="rekenaar">
+    <label for="punten">Aantal punten van de woning (woningwaarderingsstelsel)</label>
+    <input id="punten" type="number" inputmode="numeric" min="0" max="500" step="1" placeholder="bijvoorbeeld 150">
+    <div class="uitkomst" id="uit1" aria-live="polite">
+      <div class="getal" id="bedrag">Vul uw punten in</div>
+      <div id="tekst1" class="ai">De uitkomst verschijnt hier.</div>
+    </div>
+    <label for="huur">Of: hoeveel punten heeft een woning nodig voor deze kale huur per maand (euro)?</label>
+    <input id="huur" type="number" inputmode="decimal" min="0" step="1" placeholder="bijvoorbeeld 1100">
+    <div class="uitkomst" id="uit2" aria-live="polite">
+      <div class="getal" id="nodig">Vul een huur in</div>
+      <div id="tekst2" class="ai">De uitkomst verschijnt hier.</div>
+    </div>
+    <p class="ai">De berekening gebeurt in uw eigen browser. Er wordt niets verstuurd of bewaard.</p>
+  </div>
+
+  <h2>Wat u hier ziet</h2>
+  <p>Het bedrag is de maximale huurprijsgrens bij dat puntenaantal, volgens de tabel van Volkshuisvesting Nederland (gepubliceerd 7 oktober 2026). Die tabel geldt per 1 januari 2027. Tot die datum gelden nog de bedragen van 2026. <span class="st vast">VASTGESTELD</span></p>
+  <div class="tabwrap">
+  <table aria-label="Segmenten">
+    <tr><th>Punten</th><th>Segment</th><th class="r">Hoogste bedrag</th></tr>
+    <tr><td>tot en met 143</td><td>Sociale huur</td><td class="r">€&nbsp;959,71</td></tr>
+    <tr><td>144 tot en met 186</td><td>Middenhuur</td><td class="r">€&nbsp;1.263,32</td></tr>
+    <tr><td>187 en meer</td><td>Vrije sector</td><td class="r">geen maximum uit het stelsel</td></tr>
+  </table>
+  </div>
+  <p>Heeft een woning minder dan 40 punten, dan is de grens gelijk aan die bij 40 punten: € 257,45 per maand (bron: dezelfde tabel).</p>
+
+  <h2>Let op bij 187 punten of meer</h2>
+  <p>In de tabel staan ook bedragen vanaf 187 punten, tot en met 250. Bij zo'n woning geeft het stelsel in principe geen maximale huur: het is vrije sector. Het bedrag in de tabel is wel nodig bij de WOZ-opslag: in het voorbeeld van de Huurcommissie (nieuwsbericht 29 oktober 2026) is de maximale huur bij 218 punten € 1.489,26 en bij 186 punten € 1.263,32, en het verschil van € 225,94 is de opslag. Lees <a href="https://klaarwerkstudio.github.io/pagina/woz-opslag-2027-puntenstelsel.html">hoe de WOZ-opslag werkt</a> voordat u een bedrag uit dit deel van de tabel gebruikt.</p>
+
+  <details id="tabel">
+    <summary>De hele tabel: 40 tot en met 250 punten</summary>
+    <div class="tabwrap">
+    <table aria-label="Maximale huurprijsgrens per puntenaantal 2027">
+      <tr><th>Punten</th><th class="r">Maximale huur per maand</th></tr>
+<tr class="s-sociaal"><td>40</td><td class="r">€&nbsp;257,45</td></tr>
+<tr class="s-sociaal"><td>41</td><td class="r">€&nbsp;263,90</td></tr>
+<tr class="s-sociaal"><td>42</td><td class="r">€&nbsp;270,29</td></tr>
+<tr class="s-sociaal"><td>43</td><td class="r">€&nbsp;276,74</td></tr>
+<tr class="s-sociaal"><td>44</td><td class="r">€&nbsp;283,17</td></tr>
+<tr class="s-sociaal"><td>45</td><td class="r">€&nbsp;289,58</td></tr>
+<tr class="s-sociaal"><td>46</td><td class="r">€&nbsp;296,04</td></tr>
+<tr class="s-sociaal"><td>47</td><td class="r">€&nbsp;302,47</td></tr>
+<tr class="s-sociaal"><td>48</td><td class="r">€&nbsp;308,91</td></tr>
+<tr class="s-sociaal"><td>49</td><td class="r">€&nbsp;315,34</td></tr>
+<tr class="s-sociaal"><td>50</td><td class="r">€&nbsp;321,78</td></tr>
+<tr class="s-sociaal"><td>51</td><td class="r">€&nbsp;328,18</td></tr>
+<tr class="s-sociaal"><td>52</td><td class="r">€&nbsp;334,64</td></tr>
+<tr class="s-sociaal"><td>53</td><td class="r">€&nbsp;341,06</td></tr>
+<tr class="s-sociaal"><td>54</td><td class="r">€&nbsp;347,50</td></tr>
+<tr class="s-sociaal"><td>55</td><td class="r">€&nbsp;353,93</td></tr>
+<tr class="s-sociaal"><td>56</td><td class="r">€&nbsp;360,41</td></tr>
+<tr class="s-sociaal"><td>57</td><td class="r">€&nbsp;366,77</td></tr>
+<tr class="s-sociaal"><td>58</td><td class="r">€&nbsp;373,21</td></tr>
+<tr class="s-sociaal"><td>59</td><td class="r">€&nbsp;379,69</td></tr>
+<tr class="s-sociaal"><td>60</td><td class="r">€&nbsp;386,10</td></tr>
+<tr class="s-sociaal"><td>61</td><td class="r">€&nbsp;392,50</td></tr>
+<tr class="s-sociaal"><td>62</td><td class="r">€&nbsp;398,96</td></tr>
+<tr class="s-sociaal"><td>63</td><td class="r">€&nbsp;405,37</td></tr>
+<tr class="s-sociaal"><td>64</td><td class="r">€&nbsp;411,81</td></tr>
+<tr class="s-sociaal"><td>65</td><td class="r">€&nbsp;418,25</td></tr>
+<tr class="s-sociaal"><td>66</td><td class="r">€&nbsp;424,70</td></tr>
+<tr class="s-sociaal"><td>67</td><td class="r">€&nbsp;431,13</td></tr>
+<tr class="s-sociaal"><td>68</td><td class="r">€&nbsp;437,54</td></tr>
+<tr class="s-sociaal"><td>69</td><td class="r">€&nbsp;443,95</td></tr>
+<tr class="s-sociaal"><td>70</td><td class="r">€&nbsp;450,38</td></tr>
+<tr class="s-sociaal"><td>71</td><td class="r">€&nbsp;456,84</td></tr>
+<tr class="s-sociaal"><td>72</td><td class="r">€&nbsp;463,29</td></tr>
+<tr class="s-sociaal"><td>73</td><td class="r">€&nbsp;469,68</td></tr>
+<tr class="s-sociaal"><td>74</td><td class="r">€&nbsp;476,15</td></tr>
+<tr class="s-sociaal"><td>75</td><td class="r">€&nbsp;482,56</td></tr>
+<tr class="s-sociaal"><td>76</td><td class="r">€&nbsp;489,01</td></tr>
+<tr class="s-sociaal"><td>77</td><td class="r">€&nbsp;495,43</td></tr>
+<tr class="s-sociaal"><td>78</td><td class="r">€&nbsp;501,90</td></tr>
+<tr class="s-sociaal"><td>79</td><td class="r">€&nbsp;508,28</td></tr>
+<tr class="s-sociaal"><td>80</td><td class="r">€&nbsp;514,74</td></tr>
+<tr class="s-sociaal"><td>81</td><td class="r">€&nbsp;521,78</td></tr>
+<tr class="s-sociaal"><td>82</td><td class="r">€&nbsp;528,84</td></tr>
+<tr class="s-sociaal"><td>83</td><td class="r">€&nbsp;535,92</td></tr>
+<tr class="s-sociaal"><td>84</td><td class="r">€&nbsp;542,96</td></tr>
+<tr class="s-sociaal"><td>85</td><td class="r">€&nbsp;550,05</td></tr>
+<tr class="s-sociaal"><td>86</td><td class="r">€&nbsp;557,11</td></tr>
+<tr class="s-sociaal"><td>87</td><td class="r">€&nbsp;564,15</td></tr>
+<tr class="s-sociaal"><td>88</td><td class="r">€&nbsp;571,23</td></tr>
+<tr class="s-sociaal"><td>89</td><td class="r">€&nbsp;578,27</td></tr>
+<tr class="s-sociaal"><td>90</td><td class="r">€&nbsp;585,37</td></tr>
+<tr class="s-sociaal"><td>91</td><td class="r">€&nbsp;592,40</td></tr>
+<tr class="s-sociaal"><td>92</td><td class="r">€&nbsp;599,44</td></tr>
+<tr class="s-sociaal"><td>93</td><td class="r">€&nbsp;606,54</td></tr>
+<tr class="s-sociaal"><td>94</td><td class="r">€&nbsp;613,57</td></tr>
+<tr class="s-sociaal"><td>95</td><td class="r">€&nbsp;620,64</td></tr>
+<tr class="s-sociaal"><td>96</td><td class="r">€&nbsp;627,71</td></tr>
+<tr class="s-sociaal"><td>97</td><td class="r">€&nbsp;634,79</td></tr>
+<tr class="s-sociaal"><td>98</td><td class="r">€&nbsp;641,85</td></tr>
+<tr class="s-sociaal"><td>99</td><td class="r">€&nbsp;648,93</td></tr>
+<tr class="s-sociaal"><td>100</td><td class="r">€&nbsp;655,98</td></tr>
+<tr class="s-sociaal"><td>101</td><td class="r">€&nbsp;663,03</td></tr>
+<tr class="s-sociaal"><td>102</td><td class="r">€&nbsp;670,06</td></tr>
+<tr class="s-sociaal"><td>103</td><td class="r">€&nbsp;677,14</td></tr>
+<tr class="s-sociaal"><td>104</td><td class="r">€&nbsp;684,21</td></tr>
+<tr class="s-sociaal"><td>105</td><td class="r">€&nbsp;691,24</td></tr>
+<tr class="s-sociaal"><td>106</td><td class="r">€&nbsp;698,34</td></tr>
+<tr class="s-sociaal"><td>107</td><td class="r">€&nbsp;705,38</td></tr>
+<tr class="s-sociaal"><td>108</td><td class="r">€&nbsp;712,44</td></tr>
+<tr class="s-sociaal"><td>109</td><td class="r">€&nbsp;719,52</td></tr>
+<tr class="s-sociaal"><td>110</td><td class="r">€&nbsp;726,60</td></tr>
+<tr class="s-sociaal"><td>111</td><td class="r">€&nbsp;733,67</td></tr>
+<tr class="s-sociaal"><td>112</td><td class="r">€&nbsp;740,72</td></tr>
+<tr class="s-sociaal"><td>113</td><td class="r">€&nbsp;747,77</td></tr>
+<tr class="s-sociaal"><td>114</td><td class="r">€&nbsp;754,85</td></tr>
+<tr class="s-sociaal"><td>115</td><td class="r">€&nbsp;761,92</td></tr>
+<tr class="s-sociaal"><td>116</td><td class="r">€&nbsp;768,97</td></tr>
+<tr class="s-sociaal"><td>117</td><td class="r">€&nbsp;776,02</td></tr>
+<tr class="s-sociaal"><td>118</td><td class="r">€&nbsp;783,06</td></tr>
+<tr class="s-sociaal"><td>119</td><td class="r">€&nbsp;790,13</td></tr>
+<tr class="s-sociaal"><td>120</td><td class="r">€&nbsp;797,18</td></tr>
+<tr class="s-sociaal"><td>121</td><td class="r">€&nbsp;804,29</td></tr>
+<tr class="s-sociaal"><td>122</td><td class="r">€&nbsp;811,35</td></tr>
+<tr class="s-sociaal"><td>123</td><td class="r">€&nbsp;818,40</td></tr>
+<tr class="s-sociaal"><td>124</td><td class="r">€&nbsp;825,47</td></tr>
+<tr class="s-sociaal"><td>125</td><td class="r">€&nbsp;832,53</td></tr>
+<tr class="s-sociaal"><td>126</td><td class="r">€&nbsp;839,57</td></tr>
+<tr class="s-sociaal"><td>127</td><td class="r">€&nbsp;846,64</td></tr>
+<tr class="s-sociaal"><td>128</td><td class="r">€&nbsp;853,76</td></tr>
+<tr class="s-sociaal"><td>129</td><td class="r">€&nbsp;860,76</td></tr>
+<tr class="s-sociaal"><td>130</td><td class="r">€&nbsp;867,84</td></tr>
+<tr class="s-sociaal"><td>131</td><td class="r">€&nbsp;874,90</td></tr>
+<tr class="s-sociaal"><td>132</td><td class="r">€&nbsp;881,94</td></tr>
+<tr class="s-sociaal"><td>133</td><td class="r">€&nbsp;889,05</td></tr>
+<tr class="s-sociaal"><td>134</td><td class="r">€&nbsp;896,06</td></tr>
+<tr class="s-sociaal"><td>135</td><td class="r">€&nbsp;903,17</td></tr>
+<tr class="s-sociaal"><td>136</td><td class="r">€&nbsp;910,19</td></tr>
+<tr class="s-sociaal"><td>137</td><td class="r">€&nbsp;917,26</td></tr>
+<tr class="s-sociaal"><td>138</td><td class="r">€&nbsp;924,35</td></tr>
+<tr class="s-sociaal"><td>139</td><td class="r">€&nbsp;931,38</td></tr>
+<tr class="s-sociaal"><td>140</td><td class="r">€&nbsp;938,45</td></tr>
+<tr class="s-sociaal"><td>141</td><td class="r">€&nbsp;945,52</td></tr>
+<tr class="s-sociaal"><td>142</td><td class="r">€&nbsp;952,56</td></tr>
+<tr class="s-sociaal"><td>143</td><td class="r">€&nbsp;959,71</td></tr>
+<tr class="s-midden"><td>144</td><td class="r">€&nbsp;966,70</td></tr>
+<tr class="s-midden"><td>145</td><td class="r">€&nbsp;973,78</td></tr>
+<tr class="s-midden"><td>146</td><td class="r">€&nbsp;980,82</td></tr>
+<tr class="s-midden"><td>147</td><td class="r">€&nbsp;987,90</td></tr>
+<tr class="s-midden"><td>148</td><td class="r">€&nbsp;994,94</td></tr>
+<tr class="s-midden"><td>149</td><td class="r">€&nbsp;1.002,01</td></tr>
+<tr class="s-midden"><td>150</td><td class="r">€&nbsp;1.009,07</td></tr>
+<tr class="s-midden"><td>151</td><td class="r">€&nbsp;1.016,13</td></tr>
+<tr class="s-midden"><td>152</td><td class="r">€&nbsp;1.023,18</td></tr>
+<tr class="s-midden"><td>153</td><td class="r">€&nbsp;1.030,25</td></tr>
+<tr class="s-midden"><td>154</td><td class="r">€&nbsp;1.037,29</td></tr>
+<tr class="s-midden"><td>155</td><td class="r">€&nbsp;1.044,36</td></tr>
+<tr class="s-midden"><td>156</td><td class="r">€&nbsp;1.051,41</td></tr>
+<tr class="s-midden"><td>157</td><td class="r">€&nbsp;1.058,54</td></tr>
+<tr class="s-midden"><td>158</td><td class="r">€&nbsp;1.065,54</td></tr>
+<tr class="s-midden"><td>159</td><td class="r">€&nbsp;1.072,66</td></tr>
+<tr class="s-midden"><td>160</td><td class="r">€&nbsp;1.079,70</td></tr>
+<tr class="s-midden"><td>161</td><td class="r">€&nbsp;1.086,74</td></tr>
+<tr class="s-midden"><td>162</td><td class="r">€&nbsp;1.093,84</td></tr>
+<tr class="s-midden"><td>163</td><td class="r">€&nbsp;1.100,86</td></tr>
+<tr class="s-midden"><td>164</td><td class="r">€&nbsp;1.107,91</td></tr>
+<tr class="s-midden"><td>165</td><td class="r">€&nbsp;1.114,99</td></tr>
+<tr class="s-midden"><td>166</td><td class="r">€&nbsp;1.122,07</td></tr>
+<tr class="s-midden"><td>167</td><td class="r">€&nbsp;1.129,12</td></tr>
+<tr class="s-midden"><td>168</td><td class="r">€&nbsp;1.136,16</td></tr>
+<tr class="s-midden"><td>169</td><td class="r">€&nbsp;1.143,29</td></tr>
+<tr class="s-midden"><td>170</td><td class="r">€&nbsp;1.150,33</td></tr>
+<tr class="s-midden"><td>171</td><td class="r">€&nbsp;1.157,37</td></tr>
+<tr class="s-midden"><td>172</td><td class="r">€&nbsp;1.164,43</td></tr>
+<tr class="s-midden"><td>173</td><td class="r">€&nbsp;1.171,54</td></tr>
+<tr class="s-midden"><td>174</td><td class="r">€&nbsp;1.178,58</td></tr>
+<tr class="s-midden"><td>175</td><td class="r">€&nbsp;1.185,63</td></tr>
+<tr class="s-midden"><td>176</td><td class="r">€&nbsp;1.192,68</td></tr>
+<tr class="s-midden"><td>177</td><td class="r">€&nbsp;1.199,75</td></tr>
+<tr class="s-midden"><td>178</td><td class="r">€&nbsp;1.206,82</td></tr>
+<tr class="s-midden"><td>179</td><td class="r">€&nbsp;1.213,88</td></tr>
+<tr class="s-midden"><td>180</td><td class="r">€&nbsp;1.220,91</td></tr>
+<tr class="s-midden"><td>181</td><td class="r">€&nbsp;1.228,02</td></tr>
+<tr class="s-midden"><td>182</td><td class="r">€&nbsp;1.235,07</td></tr>
+<tr class="s-midden"><td>183</td><td class="r">€&nbsp;1.242,12</td></tr>
+<tr class="s-midden"><td>184</td><td class="r">€&nbsp;1.249,16</td></tr>
+<tr class="s-midden"><td>185</td><td class="r">€&nbsp;1.256,26</td></tr>
+<tr class="s-midden"><td>186</td><td class="r">€&nbsp;1.263,32</td></tr>
+<tr class="s-vrij"><td>187</td><td class="r">€&nbsp;1.270,37</td></tr>
+<tr class="s-vrij"><td>188</td><td class="r">€&nbsp;1.277,45</td></tr>
+<tr class="s-vrij"><td>189</td><td class="r">€&nbsp;1.284,49</td></tr>
+<tr class="s-vrij"><td>190</td><td class="r">€&nbsp;1.291,57</td></tr>
+<tr class="s-vrij"><td>191</td><td class="r">€&nbsp;1.298,63</td></tr>
+<tr class="s-vrij"><td>192</td><td class="r">€&nbsp;1.305,68</td></tr>
+<tr class="s-vrij"><td>193</td><td class="r">€&nbsp;1.312,75</td></tr>
+<tr class="s-vrij"><td>194</td><td class="r">€&nbsp;1.319,83</td></tr>
+<tr class="s-vrij"><td>195</td><td class="r">€&nbsp;1.326,88</td></tr>
+<tr class="s-vrij"><td>196</td><td class="r">€&nbsp;1.333,92</td></tr>
+<tr class="s-vrij"><td>197</td><td class="r">€&nbsp;1.340,99</td></tr>
+<tr class="s-vrij"><td>198</td><td class="r">€&nbsp;1.348,07</td></tr>
+<tr class="s-vrij"><td>199</td><td class="r">€&nbsp;1.355,09</td></tr>
+<tr class="s-vrij"><td>200</td><td class="r">€&nbsp;1.362,19</td></tr>
+<tr class="s-vrij"><td>201</td><td class="r">€&nbsp;1.369,23</td></tr>
+<tr class="s-vrij"><td>202</td><td class="r">€&nbsp;1.376,29</td></tr>
+<tr class="s-vrij"><td>203</td><td class="r">€&nbsp;1.383,35</td></tr>
+<tr class="s-vrij"><td>204</td><td class="r">€&nbsp;1.390,43</td></tr>
+<tr class="s-vrij"><td>205</td><td class="r">€&nbsp;1.397,49</td></tr>
+<tr class="s-vrij"><td>206</td><td class="r">€&nbsp;1.404,53</td></tr>
+<tr class="s-vrij"><td>207</td><td class="r">€&nbsp;1.411,63</td></tr>
+<tr class="s-vrij"><td>208</td><td class="r">€&nbsp;1.418,67</td></tr>
+<tr class="s-vrij"><td>209</td><td class="r">€&nbsp;1.425,73</td></tr>
+<tr class="s-vrij"><td>210</td><td class="r">€&nbsp;1.432,82</td></tr>
+<tr class="s-vrij"><td>211</td><td class="r">€&nbsp;1.439,87</td></tr>
+<tr class="s-vrij"><td>212</td><td class="r">€&nbsp;1.446,93</td></tr>
+<tr class="s-vrij"><td>213</td><td class="r">€&nbsp;1.454,00</td></tr>
+<tr class="s-vrij"><td>214</td><td class="r">€&nbsp;1.461,05</td></tr>
+<tr class="s-vrij"><td>215</td><td class="r">€&nbsp;1.468,11</td></tr>
+<tr class="s-vrij"><td>216</td><td class="r">€&nbsp;1.475,15</td></tr>
+<tr class="s-vrij"><td>217</td><td class="r">€&nbsp;1.482,22</td></tr>
+<tr class="s-vrij"><td>218</td><td class="r">€&nbsp;1.489,26</td></tr>
+<tr class="s-vrij"><td>219</td><td class="r">€&nbsp;1.496,35</td></tr>
+<tr class="s-vrij"><td>220</td><td class="r">€&nbsp;1.503,44</td></tr>
+<tr class="s-vrij"><td>221</td><td class="r">€&nbsp;1.510,45</td></tr>
+<tr class="s-vrij"><td>222</td><td class="r">€&nbsp;1.517,53</td></tr>
+<tr class="s-vrij"><td>223</td><td class="r">€&nbsp;1.524,59</td></tr>
+<tr class="s-vrij"><td>224</td><td class="r">€&nbsp;1.531,69</td></tr>
+<tr class="s-vrij"><td>225</td><td class="r">€&nbsp;1.538,70</td></tr>
+<tr class="s-vrij"><td>226</td><td class="r">€&nbsp;1.545,80</td></tr>
+<tr class="s-vrij"><td>227</td><td class="r">€&nbsp;1.552,86</td></tr>
+<tr class="s-vrij"><td>228</td><td class="r">€&nbsp;1.559,92</td></tr>
+<tr class="s-vrij"><td>229</td><td class="r">€&nbsp;1.567,00</td></tr>
+<tr class="s-vrij"><td>230</td><td class="r">€&nbsp;1.574,04</td></tr>
+<tr class="s-vrij"><td>231</td><td class="r">€&nbsp;1.581,10</td></tr>
+<tr class="s-vrij"><td>232</td><td class="r">€&nbsp;1.588,16</td></tr>
+<tr class="s-vrij"><td>233</td><td class="r">€&nbsp;1.595,22</td></tr>
+<tr class="s-vrij"><td>234</td><td class="r">€&nbsp;1.602,27</td></tr>
+<tr class="s-vrij"><td>235</td><td class="r">€&nbsp;1.609,36</td></tr>
+<tr class="s-vrij"><td>236</td><td class="r">€&nbsp;1.616,41</td></tr>
+<tr class="s-vrij"><td>237</td><td class="r">€&nbsp;1.623,47</td></tr>
+<tr class="s-vrij"><td>238</td><td class="r">€&nbsp;1.630,50</td></tr>
+<tr class="s-vrij"><td>239</td><td class="r">€&nbsp;1.637,60</td></tr>
+<tr class="s-vrij"><td>240</td><td class="r">€&nbsp;1.644,65</td></tr>
+<tr class="s-vrij"><td>241</td><td class="r">€&nbsp;1.651,73</td></tr>
+<tr class="s-vrij"><td>242</td><td class="r">€&nbsp;1.658,80</td></tr>
+<tr class="s-vrij"><td>243</td><td class="r">€&nbsp;1.665,84</td></tr>
+<tr class="s-vrij"><td>244</td><td class="r">€&nbsp;1.672,92</td></tr>
+<tr class="s-vrij"><td>245</td><td class="r">€&nbsp;1.679,97</td></tr>
+<tr class="s-vrij"><td>246</td><td class="r">€&nbsp;1.687,03</td></tr>
+<tr class="s-vrij"><td>247</td><td class="r">€&nbsp;1.694,05</td></tr>
+<tr class="s-vrij"><td>248</td><td class="r">€&nbsp;1.701,17</td></tr>
+<tr class="s-vrij"><td>249</td><td class="r">€&nbsp;1.708,20</td></tr>
+<tr class="s-vrij"><td>250</td><td class="r">€&nbsp;1.715,26</td></tr>
+    </table>
+    </div>
+    <p class="ai">Gekleurd: 144 tot en met 186 punten (middenhuur). Grijs: vanaf 187 punten (zie hierboven). Alle bedragen zijn overgenomen uit de officiële tabel (pdf en Excel hebben dezelfde waarden; 211 bedragen vergeleken).</p>
+  </details>
+
+  <h2>Wat verandert er nog meer per 1 januari 2027?</h2>
+  <div class="tabwrap">
+  <table aria-label="Status van de regels">
+    <tr><th>Onderwerp</th><th>Status</th></tr>
+    <tr><td>De grenzen gaan met 2,87% omhoog (€ 959,71 en € 1.263,32)</td><td><span class="st vast">VASTGESTELD</span></td></tr>
+    <tr><td>Het puntenstelsel verandert (WOZ-opslag, rijksmonumenten, buitenruimte, douche en bad), Staatsblad 2026, 267</td><td><span class="st vast">VASTGESTELD</span></td></tr>
+    <tr><td>Maximale huurverhoging 2027 in alle segmenten</td><td><span class="st nog">NOG NIET BEKEND</span></td></tr>
+  </table>
+  </div>
+  <p class="let">Stand 2 december 2026: de percentages voor de huurverhoging in 2027 zijn nog niet officieel bekend. Wij noemen er geen. Zodra ze officieel zijn, passen we deze pagina aan.</p>
+
+  <h2>Wilt u de rest weten?</h2>
+  <div class="box">
+    <strong>Gratis A4: de twee grenzen en wat vaststaat, op één pagina.</strong><br>
+    <a class="btn" href="https://payhip.com/b/qpGt1">Gratis A4 downloaden</a>
+    <p>Wilt u het puntenstelsel stap voor stap, met het rekenvoorbeeld van de Huurcommissie voor de WOZ-opslag en elke regel met bron? Dat staat in de gids <em>Huurregels 2027 voor kleine verhuurders</em> (€ 9, gratis updates bij wetswijziging tot 31 december 2027).</p>
+    <a class="btn alt" href="https://payhip.com/b/ScEpP">Bekijk de gids</a>
+  </div>
+
+  <h2>Wat deze pagina niet doet</h2>
+  <ul>
+    <li>Het telt de punten van uw woning niet voor u. Dat doet de Huurcommissie met de huurprijscheck, of u telt zelf met het woningwaarderingsstelsel (met de regels van 2027).</li>
+    <li>Een bedrag uit de tabel zegt niet dat uw huur zo hoog mag zijn: bij een lopend contract gelden ook de regels voor huurverhoging, en de puntentelling moet kloppen.</li>
+    <li>Het is geen juridisch advies. Voor een bindende uitspraak: de Huurcommissie, uw gemeente of een jurist.</li>
+  </ul>
+
+  <p class="ai">Bronnen: Volkshuisvesting Nederland, <a href="https://www.volkshuisvestingnederland.nl/documenten/2026/10/07/de-maximale-huurprijsgrenzen-zelfstandige-woningen-per-1-januari-2027">de maximale huurprijsgrenzen zelfstandige woningen per 1 januari 2027</a> (pdf en Excel, 7 oktober 2026); Huurcommissie (nieuwsbericht 29 oktober 2026); Staatsblad 2026, 267. Stand van de gegevens: 2 december 2026.</p>
+  <p class="ai">Deze pagina en de rekenhulp zijn gemaakt met hulp van AI (Claude). De bedragen zijn uit de officiële tabel overgenomen en met het Excelbestand van dezelfde bron vergeleken, de rekenhulp is met testgevallen gecontroleerd.</p>
+  <footer>Klaarwerk Studio · <a href="https://payhip.com/KlaarwerkStudio">payhip.com/KlaarwerkStudio</a></footer>
+</main>
+<script>
+(function(){
+  var T=[257.45,263.90,270.29,276.74,283.17,289.58,296.04,302.47,308.91,315.34,321.78,328.18,334.64,341.06,347.50,353.93,360.41,366.77,373.21,379.69,386.10,392.50,398.96,405.37,411.81,418.25,424.70,431.13,437.54,443.95,450.38,456.84,463.29,469.68,476.15,482.56,489.01,495.43,501.90,508.28,514.74,521.78,528.84,535.92,542.96,550.05,557.11,564.15,571.23,578.27,585.37,592.40,599.44,606.54,613.57,620.64,627.71,634.79,641.85,648.93,655.98,663.03,670.06,677.14,684.21,691.24,698.34,705.38,712.44,719.52,726.60,733.67,740.72,747.77,754.85,761.92,768.97,776.02,783.06,790.13,797.18,804.29,811.35,818.40,825.47,832.53,839.57,846.64,853.76,860.76,867.84,874.90,881.94,889.05,896.06,903.17,910.19,917.26,924.35,931.38,938.45,945.52,952.56,959.71,966.70,973.78,980.82,987.90,994.94,1002.01,1009.07,1016.13,1023.18,1030.25,1037.29,1044.36,1051.41,1058.54,1065.54,1072.66,1079.70,1086.74,1093.84,1100.86,1107.91,1114.99,1122.07,1129.12,1136.16,1143.29,1150.33,1157.37,1164.43,1171.54,1178.58,1185.63,1192.68,1199.75,1206.82,1213.88,1220.91,1228.02,1235.07,1242.12,1249.16,1256.26,1263.32,1270.37,1277.45,1284.49,1291.57,1298.63,1305.68,1312.75,1319.83,1326.88,1333.92,1340.99,1348.07,1355.09,1362.19,1369.23,1376.29,1383.35,1390.43,1397.49,1404.53,1411.63,1418.67,1425.73,1432.82,1439.87,1446.93,1454.00,1461.05,1468.11,1475.15,1482.22,1489.26,1496.35,1503.44,1510.45,1517.53,1524.59,1531.69,1538.70,1545.80,1552.86,1559.92,1567.00,1574.04,1581.10,1588.16,1595.22,1602.27,1609.36,1616.41,1623.47,1630.50,1637.60,1644.65,1651.73,1658.80,1665.84,1672.92,1679.97,1687.03,1694.05,1701.17,1708.20,1715.26]; // index 0 = 40 punten ... index 210 = 250 punten
+  function fmt(x){return x.toLocaleString('nl-NL',{style:'currency',currency:'EUR'});}
+  function segment(p){return p<=143?'Sociale huur':(p<=186?'Middenhuur':'Vrije sector');}
+  function maxHuur(p){
+    if(!(p>=0)||p!==Math.floor(p)) return null;
+    if(p>250) return {boven:true};
+    var q=p<40?40:p;
+    var b=T[q-40];
+    var t;
+    if(p<40) t='Sociale huur. Onder de 40 punten geldt het bedrag van 40 punten.';
+    else if(p<=143) t='Sociale huur (tot en met 143 punten).';
+    else if(p<=186) t='Gereguleerde middenhuur (144 tot en met 186 punten).';
+    else t='Vrije sector (vanaf 187 punten): in principe geeft het stelsel dan geen maximale huur. Dit bedrag uit de tabel gebruikt de Huurcommissie bij de WOZ-opslag.';
+    return {bedrag:b,seg:segment(p),tekst:t};
+  }
+  function puntenNodig(h){
+    if(!(h>0)) return null;
+    if(h>T[210]) return {boven:true};
+    if(h<=T[0]) return {punten:40,minder:true,bedrag:T[0]};
+    for(var i=0;i<T.length;i++){ if(T[i]>=h-1e-9) return {punten:40+i,bedrag:T[i]}; }
+    return {boven:true};
+  }
+  if(typeof module!=='undefined'){module.exports={maxHuur:maxHuur,puntenNodig:puntenNodig,T:T};return;}
+  var pe=document.getElementById('punten'), he=document.getElementById('huur');
+  function toon1(){
+    var v=pe.value, b=document.getElementById('bedrag'), t=document.getElementById('tekst1');
+    var rows=document.querySelectorAll('#tabel tr.hit'); for(var i=0;i<rows.length;i++) rows[i].classList.remove('hit');
+    if(v===''){b.textContent='Vul uw punten in';t.textContent='De uitkomst verschijnt hier.';return;}
+    var r=maxHuur(Number(v));
+    if(!r){b.textContent='Vul een heel getal in';t.textContent='Het aantal punten is een heel getal, bijvoorbeeld 150.';return;}
+    if(r.boven){b.textContent='Boven de tabel';t.textContent='De tabel stopt bij 250 punten. Boven 250 punten: vrije sector.';return;}
+    b.textContent=fmt(r.bedrag)+' per maand';
+    t.textContent=r.tekst;
+  }
+  function toon2(){
+    var v=he.value, b=document.getElementById('nodig'), t=document.getElementById('tekst2');
+    if(v===''){b.textContent='Vul een huur in';t.textContent='De uitkomst verschijnt hier.';return;}
+    var h=parseFloat(String(v).replace(',','.'));
+    var r=puntenNodig(h);
+    if(!r){b.textContent='Vul een bedrag in';t.textContent='Een bedrag in euro, bijvoorbeeld 1100.';return;}
+    if(r.boven){b.textContent='Boven de tabel';t.textContent='Dit is hoger dan de maximale huur bij 250 punten ('+fmt(T[210])+').';return;}
+    if(r.minder){b.textContent='Tot 40 punten';t.textContent='De grens bij 40 punten of minder is '+fmt(r.bedrag)+'; uw huur ligt daar op of onder.';return;}
+    b.textContent='Minstens '+r.punten+' punten';
+    t.textContent='De maximale huur bij '+r.punten+' punten is '+fmt(r.bedrag)+' ('+segment(r.punten).toLowerCase()+'). Bij '+(r.punten-1)+' punten is dat '+fmt(T[r.punten-41])+', en dat is lager dan '+fmt(h)+'.';
+  }
+  pe.addEventListener('input',toon1);
+  he.addEventListener('input',toon2);
+})();
+</script>
+<script data-goatcounter="https://klaarwerkstudio.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
