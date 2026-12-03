@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class attendance sheet printable: free A4 register with your pupils' names</title>
+<meta name="description" content="Free printable class attendance sheet for teachers: type your pupils' names and print an A4 register for up to 30 pupils, per lesson or per week, with A, L and ✓ codes. No sign-up.">
+<style>
+  :root{--bg:#F4EFE6;--ink:#1E2326;--teal:#1F4E5A;--terra:#E07A5F;--muted:#5A6064;--card:#ffffff;--geel:#FFF2CC}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1b2124;--ink:#eef1f2;--teal:#8fc3cc;--terra:#e8957f;--muted:#aab3b8;--card:#242c30;--geel:#3a3523}}
+  :root[data-theme="dark"]{--bg:#1b2124;--ink:#eef1f2;--teal:#8fc3cc;--terra:#e8957f;--muted:#aab3b8;--card:#242c30;--geel:#3a3523}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Arial,sans-serif;line-height:1.6}
+  main{max-width:680px;margin:0 auto;padding:24px 16px 48px}
+  h1{font-family:Georgia,serif;color:var(--teal);font-size:30px;line-height:1.2;margin:8px 0 12px}
+  h2{font-family:Georgia,serif;color:var(--teal);font-size:21px;margin:28px 0 8px}
+  p,li{font-size:16px}
+  .lead{font-size:18px}
+  .box{background:var(--card);border-radius:12px;padding:16px 18px;margin:16px 0}
+  .btn{display:inline-block;background:var(--terra);color:#fff;text-decoration:none;padding:12px 18px;border-radius:10px;font-weight:600;margin:6px 6px 6px 0;border:0;font-size:16px;font-family:inherit;cursor:pointer}
+  .btn.alt{background:transparent;color:var(--teal);border:2px solid var(--teal)}
+  ul{padding-left:20px}
+  .ai{font-size:14px;color:var(--muted)}
+  footer{margin-top:36px;font-size:14px;color:var(--muted);border-top:1px solid var(--muted);padding-top:12px}
+  a{color:var(--teal)}
+  img{max-width:100%;height:auto;border-radius:10px;display:block}
+  label{display:block;font-weight:600;margin:10px 0 4px}
+  textarea,input[type=text]{width:100%;box-sizing:border-box;font-size:16px;padding:8px 10px;border-radius:8px;border:1px solid var(--muted);background:var(--geel);color:var(--ink);font-family:inherit}
+  textarea{min-height:170px}
+  .rij{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+  .keus{display:flex;flex-wrap:wrap;gap:4px 18px;margin:4px 0}
+  .keus label{font-weight:400;margin:0}
+  .teller{font-size:14px;color:var(--muted)}
+  .voorbeeld{overflow-x:auto;background:#fff;border-radius:8px;margin-top:12px;padding:8px}
+  .codes{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center}
+  .code{display:inline-block;min-width:26px;text-align:center;border:2px solid var(--ink);border-radius:6px;font-weight:700}
+  /* het blad zelf: altijd zwart op wit, ook in donkere modus */
+  #blad{color:#1E2326;background:#fff;font-family:Inter,Arial,sans-serif;width:186mm;transform-origin:top left}
+  #blad .bk{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #1F4E5A;padding-bottom:2mm}
+  #blad .bt{font-family:Georgia,serif;font-weight:700;color:#1F4E5A;font-size:20pt;line-height:1.1}
+  #blad .bs{font-size:8pt;color:#5A6064}
+  #blad .bc{font-size:8pt;white-space:nowrap}
+  #blad .bc b{display:inline-block;border:1px solid #1E2326;border-radius:3px;padding:0 3px;margin:0 4px 0 9px}
+  #blad table.wk td{height:6.5mm}
+  #blad th{height:6mm}
+  #blad .bv{display:flex;gap:5mm;margin:3mm 0 3mm}
+  #blad .bv div{flex:1;border-bottom:1px solid #1E2326;font-size:8pt;color:#5A6064;padding-top:1mm;min-height:6mm}
+  #blad .bv span{display:block;color:#1E2326;font-size:10pt}
+  #blad table{border-collapse:collapse;width:100%;table-layout:fixed}
+  #blad th,#blad td{border:0.3mm solid #6b7378;font-size:8pt;padding:0 1mm;height:7mm;overflow:hidden;white-space:nowrap}
+  #blad th{background:#ECE6DA;font-weight:600;text-align:center}
+  #blad td.n{text-align:center;color:#5A6064;background:#F6F2EA;width:7mm}
+  #blad td.naam{font-size:9pt;text-overflow:ellipsis}
+  #blad .bf{display:flex;justify-content:space-between;font-size:7pt;color:#5A6064;border-top:1px solid #ccc;margin-top:3mm;padding-top:1mm}
+  @page{size:A4;margin:12mm}
+  @media print{
+    body{background:#fff}
+    main>*{display:none !important}
+    main{padding:0;max-width:none}
+    main>#maak{display:block !important;background:none;padding:0;margin:0}
+    #maak>*{display:none !important}
+    #maak>.voorbeeld{display:block !important;overflow:visible;padding:0;margin:0}
+    #blad{transform:none !important}
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="ai">Klaarwerk Studio · for teachers</p>
+  <h1>Class attendance sheet you can print with names</h1>
+  <p class="lead">An A4 register for one class of up to 30 pupils, per lesson or per week, with the codes A (absent), L (late) and ✓ (present). Type your pupils' names below and print it straight away. No account, no spreadsheet, no download.</p>
+
+  <section class="box" id="maak">
+    <h2 style="margin-top:4px">Make your register</h2>
+    <div class="keus" role="radiogroup" aria-label="Type of sheet">
+      <label><input type="radio" name="soort" value="les" checked> Per lesson (14 lessons)</label>
+      <label><input type="radio" name="soort" value="week"> Per week (Mon to Fri, morning and afternoon)</label>
+    </div>
+    <label for="namen">Names, one per line (up to 30)</label>
+    <textarea id="namen" placeholder="For example:&#10;Pupil 1&#10;Pupil 2&#10;Pupil 3" spellcheck="false"></textarea>
+    <div class="teller" id="teller">0 of 30 names. Leave it empty to print a blank sheet.</div>
+    <div class="rij">
+      <div><label for="klas">Class</label><input type="text" id="klas" maxlength="20"></div>
+      <div><label for="vak" id="vaklabel">Subject</label><input type="text" id="vak" maxlength="24"></div>
+      <div><label for="uur" id="uurlabel">Period</label><input type="text" id="uur" maxlength="20"></div>
+      <div><label for="docent">Teacher</label><input type="text" id="docent" maxlength="30"></div>
+    </div>
+    <p style="margin:14px 0 4px"><button class="btn" type="button" id="print">Print the register</button></p>
+    <p class="ai">The names stay in your browser. They are not sent anywhere and not saved: close this page and they are gone. Print on A4 at 100% scale.</p>
+    <div class="voorbeeld" aria-label="Preview of the sheet"><div id="blad"></div></div>
+  </section>
+
+  <h2>Per lesson or per week?</h2>
+  <ul>
+    <li><strong>Per lesson</strong> suits subject teachers in secondary school: one class, one period, 14 lessons side by side. Write the date at the top of each column. With two lessons a week, one sheet lasts about seven weeks.</li>
+    <li><strong>Per week</strong> suits primary classes or a fixed group: Monday to Friday, morning and afternoon. A new sheet every week.</li>
+  </ul>
+
+  <h2>How to use the codes</h2>
+  <div class="codes">
+    <span class="code">A</span><span>Absent. Add a small letter if you know why, for example i for illness.</span>
+    <span class="code">L</span><span>Late. Write the minutes next to it if your school records them.</span>
+    <span class="code">✓</span><span>Present. If your school uses / for present, write / instead.</span>
+  </div>
+  <p>Fill it in at the start of the lesson, so it is ready if anyone asks. If your school keeps an official register in its own system, follow its codes and rules; this sheet is a paper back-up for your own records.</p>
+
+  <h2>Printing without fuss</h2>
+  <ul>
+    <li>Choose A4 and 100% scale (not "fit to page"), so all 30 rows fit on one sheet.</li>
+    <li>Black and white works fine: lines and codes stay clear.</li>
+    <li>A list with names is personal data. Don't leave it lying around, and dispose of it the way your school asks.</li>
+  </ul>
+
+  <h2>Also free: a sticker reward chart</h2>
+  <p>Our reward chart maker works the same way, in Dutch for now: <a href="beloningskaart-klas-printen.html" hreflang="nl">beloningskaart voor de klas</a>. An English version is on its way.</p>
+
+  <p class="ai">This page and the sheet were made with the help of AI (Claude) and checked for size and text. Spotted a mistake? Let us know through the shop.</p>
+  <footer>Klaarwerk Studio · <a href="https://payhip.com/KlaarwerkStudio">payhip.com/KlaarwerkStudio</a></footer>
+</main>
+<script>
+(function(){
+  var MAX=30, $=function(id){return document.getElementById(id)};
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function soort(){return document.querySelector('input[name=soort]:checked').value}
+  function namen(){return $('namen').value.split(/\r?\n/).map(function(s){return s.trim()}).filter(Boolean).slice(0,MAX)}
+  function bouw(){
+    var w=soort()==='week', n=namen(), alle=$('namen').value.split(/\r?\n/).filter(function(s){return s.trim()}).length;
+    $('teller').textContent=n.length+' of 30 names'+(alle>MAX?' (only the first 30 go on the sheet)':'')+'. Leave it empty to print a blank sheet.';
+    $('vaklabel').textContent=w?'Week':'Subject'; $('uurlabel').textContent=w?'Group or room':'Period';
+    var h='<div class="bk"><div><div class="bt">Attendance sheet per '+(w?'week':'lesson')+'</div><div class="bs">'+(w?'1 class · 30 pupils · Monday to Friday, morning and afternoon':'1 class · 1 period · 30 pupils · 14 lessons on one sheet')+'</div></div>'+
+      '<div class="bc"><b>A</b>absent<b>L</b>late<b>✓</b>present</div></div>';
+    var v=[['Class',$('klas').value],[w?'Week':'Subject',$('vak').value],[w?'Group or room':'Period',$('uur').value],['Teacher',$('docent').value]];
+    h+='<div class="bv">'+v.map(function(x){return '<div>'+x[0]+'<span>'+esc(x[1])+'&nbsp;</span></div>'}).join('')+'</div>';
+    var c=w?10:14, kol='<col style="width:7mm"><col style="width:48mm">'; for(var i=0;i<c;i++)kol+='<col>';
+    h+='<table'+(w?' class="wk"':'')+'><colgroup>'+kol+'</colgroup><thead>';
+    if(w){
+      h+='<tr><th rowspan="2">#</th><th rowspan="2" style="text-align:left">Pupil name</th>'+['Mon','Tue','Wed','Thu','Fri'].map(function(d){return '<th colspan="2">'+d+'</th>'}).join('')+'</tr><tr>';
+      for(i=0;i<5;i++)h+='<th style="font-weight:400;font-size:6.5pt">morning</th><th style="font-weight:400;font-size:6.5pt">afternoon</th>';
+      h+='</tr>';
+    }else{
+      h+='<tr><th>#</th><th style="text-align:left">Pupil name<br><span style="font-weight:400;font-size:6.5pt">date of lesson →</span></th>';
+      for(i=0;i<c;i++)h+='<th></th>';
+      h+='</tr>';
+    }
+    h+='</thead><tbody>';
+    for(var r=0;r<MAX;r++){h+='<tr><td class="n">'+(r+1)+'</td><td class="naam">'+esc(n[r]||'')+'</td>';for(i=0;i<c;i++)h+='<td></td>';h+='</tr>'}
+    h+='</tbody></table><div class="bf"><span>Klaarwerk Studio · payhip.com/KlaarwerkStudio</span><span>Made with the help of AI (Claude)</span></div>';
+    $('blad').innerHTML=h; schaal();
+  }
+  function schaal(){
+    var b=$('blad'), box=b.parentNode; b.style.transform='none'; box.style.height='';
+    var bw=b.offsetWidth, aw=box.clientWidth-16;
+    if(aw>0&&bw>aw){var f=aw/bw; b.style.transform='scale('+f+')'; box.style.height=(b.offsetHeight*f+16)+'px'}
+  }
+  ['namen','klas','vak','uur','docent'].forEach(function(id){$(id).addEventListener('input',bouw)});
+  Array.prototype.forEach.call(document.querySelectorAll('input[name=soort]'),function(r){r.addEventListener('change',bouw)});
+  window.addEventListener('resize',schaal);
+  window.addEventListener('beforeprint',function(){$('blad').style.transform='none'; $('blad').parentNode.style.height=''});
+  window.addEventListener('afterprint',schaal);
+  $('print').addEventListener('click',function(){window.print()});
+  bouw();
+})();
+</script>
+<script data-goatcounter="https://klaarwerkstudio.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
