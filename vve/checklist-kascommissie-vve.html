@@ -6,20 +6,55 @@
 <title>Checklist kascommissie VvE: dit controleert de kascommissie</title>
 <meta name="description" content="Wat controleert de kascommissie van een VvE of vereniging? Vijf punten die altijd terugkomen, de stappen van de kascontrole en een gratis blad om het zelf te doen.">
 <link rel="stylesheet" href="style.css">
+<style>
+.ckblok{background:var(--sand);padding:16px 18px;border-radius:8px}
+.ckblok .pt{border:1px solid #cfd8d5;border-radius:6px;margin:10px 0;padding:8px 12px;background:#fff}
+.ckblok legend{font-weight:700;padding:0 6px}
+.ckblok .pt label{margin-right:16px;font-weight:400}
+.ckblok .kop{display:block;font-weight:600;margin:10px 0}
+.ckt{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:8px 2px;font-size:17px;border:0;border-bottom:1.5px solid #6b7b7d;background:transparent;border-radius:0}
+.knop{display:inline-block;background:var(--amber);color:var(--ink);font-size:18px;font-weight:700;padding:12px 24px;border:0;border-radius:40px;cursor:pointer}
+@media print{header,footer,main>*:not(.ckblok){display:none!important}.ckblok{background:#fff;padding:0}}
+</style>
+
 </head>
 <body>
 <header><a href="index.html">Klaarwerk Studio</a> &nbsp;·&nbsp; hulpmiddelen voor besturen van VvE's en verenigingen</header>
 <main>
 <h1>Checklist kascommissie: dit controleert de kascommissie</h1>
 <p>Veel VvE's en verenigingen hebben een kascommissie die namens de leden de administratie van de penningmeester nakijkt. Of u er een moet hebben, staat in uw reglement of statuten. Dit zijn de punten die er in de praktijk altijd bij horen.</p>
-<h2>Vijf punten die de kascommissie afvinkt</h2>
-<ol>
-<li><strong>De bank sluit aan op de administratie.</strong> Begin- en eindsaldo volgens de bankafschriften komen overeen met de administratie.</li>
-<li><strong>Elke grote uitgave heeft een factuur.</strong> Boven de grens die u hebt afgesproken moet de factuur aanwezig zijn.</li>
-<li><strong>Elke grote uitgave is gedekt door een besluit.</strong> Van de vergadering of het bestuur, zoals uw reglement bepaalt.</li>
-<li><strong>Bijdragen zijn ontvangen of toegelicht.</strong> Staat er een bijdrage open, dan is er een reden en een afspraak.</li>
-<li><strong>Het reservefonds staat op naam van de VvE of vereniging.</strong> Ook de spaarrekeningen.</li>
-</ol>
+<h2>Vijf punten die de kascommissie afvinkt (invullen op het scherm)</h2>
+<div id="ck" class="ckblok">
+<form onsubmit="return false">
+<label class="kop">Naam VvE of vereniging, boekjaar<input type="text" id="ckn" class="ckt"></label>
+<fieldset class="pt"><legend>1. De bank sluit aan op de administratie.</legend><p class="klein">Begin- en eindsaldo volgens de bankafschriften komen overeen met de administratie.</p><label><input type="radio" name="p1" value="ja"> Ja</label> <label><input type="radio" name="p1" value="nee"> Nee</label> <label><input type="radio" name="p1" value="nvt"> N.v.t.</label></fieldset>
+<fieldset class="pt"><legend>2. Elke grote uitgave heeft een factuur.</legend><p class="klein">Boven de grens die u hebt afgesproken moet de factuur aanwezig zijn.</p><label><input type="radio" name="p2" value="ja"> Ja</label> <label><input type="radio" name="p2" value="nee"> Nee</label> <label><input type="radio" name="p2" value="nvt"> N.v.t.</label></fieldset>
+<fieldset class="pt"><legend>3. Elke grote uitgave is gedekt door een besluit.</legend><p class="klein">Van de vergadering of het bestuur, zoals uw reglement bepaalt.</p><label><input type="radio" name="p3" value="ja"> Ja</label> <label><input type="radio" name="p3" value="nee"> Nee</label> <label><input type="radio" name="p3" value="nvt"> N.v.t.</label></fieldset>
+<fieldset class="pt"><legend>4. Bijdragen zijn ontvangen of toegelicht.</legend><p class="klein">Staat er een bijdrage open, dan is er een reden en een afspraak.</p><label><input type="radio" name="p4" value="ja"> Ja</label> <label><input type="radio" name="p4" value="nee"> Nee</label> <label><input type="radio" name="p4" value="nvt"> N.v.t.</label></fieldset>
+<fieldset class="pt"><legend>5. Het reservefonds staat op naam van de VvE of vereniging.</legend><p class="klein">Ook de spaarrekeningen.</p><label><input type="radio" name="p5" value="ja"> Ja</label> <label><input type="radio" name="p5" value="nee"> Nee</label> <label><input type="radio" name="p5" value="nvt"> N.v.t.</label></fieldset>
+<label class="kop">Toelichting bij een &ldquo;nee&rdquo;<input type="text" id="cke" class="ckt"></label>
+<div id="ckuit" class="uit" aria-live="polite">Kies per punt ja, nee of n.v.t.</div>
+</form>
+</div>
+<p><button class="knop" type="button" onclick="window.print()">Deze checklist printen</button></p>
+<p class="klein">Er wordt niets verstuurd of opgeslagen; alles blijft in uw browser. Bij het printen komt alleen de checklist op papier.</p>
+<script>
+(function(){
+var punten=["De bank sluit aan op de administratie","Elke grote uitgave heeft een factuur","Elke grote uitgave is gedekt door een besluit","Bijdragen zijn ontvangen of toegelicht","Het reservefonds staat op naam van de VvE of vereniging"];
+function upd(){
+var ja=0,nee=[],nvt=0,leeg=0;
+for(var i=1;i<=5;i++){var r=document.querySelector('input[name=p'+i+']:checked');
+if(!r){leeg++}else if(r.value==='ja'){ja++}else if(r.value==='nee'){nee.push(i)}else{nvt++}}
+var u=document.getElementById('ckuit'),t;
+if(leeg===5){t='Kies per punt ja, nee of n.v.t.'}
+else{t=ja+' van 5 punten met ja'+(nvt?', '+nvt+' niet van toepassing':'')+(leeg?', '+leeg+' nog niet ingevuld':'')+'.';
+if(nee.length){t+=' <strong>Let op:</strong> bij punt '+nee.join(' en ')+' staat nee. Zet daar een toelichting bij in het rapport van de kascommissie en bespreek het met het bestuur.'}
+else if(!leeg){t+=' Geen punten met nee: u kunt dit in het rapport zo vastleggen.'}}
+u.innerHTML=t;}
+document.getElementById('ck').addEventListener('change',upd);
+})();
+</script>
+
 <div class="box">Dit zijn vijf van de tien punten uit de checklist in het Bestuurspakket. Die werkt met ja / nee / n.v.t. en trekt zelf de conclusie voor het rapport, bijvoorbeeld "advies: d&eacute;charge onder voorwaarden" als er een "nee" staat.</div>
 <h2>De kascontrole in drie stappen</h2>
 <ol>
@@ -32,7 +67,7 @@
 <p><a href="uitnodiging-ledenvergadering-vve.html">Uitnodiging ledenvergadering: voorbeeld en agenda</a></p>
 <p class="klein">Deze pagina is gemaakt met hulp van AI en nagelezen op volledigheid. Het zijn voorbeelden en geen juridisch advies.</p>
 </main>
-<footer>Klaarwerk Studio · <a href="https://payhip.com/KlaarwerkStudio">payhip.com/KlaarwerkStudio</a> · <a href="/">alle onderwerpen</a></footer>
+<footer>Klaarwerk Studio · <a href="https://payhip.com/KlaarwerkStudio">payhip.com/KlaarwerkStudio</a></footer>
 <script data-goatcounter="https://klaarwerkstudio.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

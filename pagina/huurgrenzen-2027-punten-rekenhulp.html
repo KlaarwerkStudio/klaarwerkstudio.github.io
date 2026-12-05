@@ -64,6 +64,9 @@
   </div>
   <p>De grenzen gaan per 1 januari 2027 met 2,87% omhoog (in 2026 was dat 3,65%). Het bedrag is de bovengrens van het segment, niet de maximale huur van uw woning: die hangt af van de punten.</p>
 
+  <h2>Let op: ook de beginhuurprijs telt</h2>
+  <p>Volkshuisvesting Nederland (<a href="https://www.volkshuisvestingnederland.nl/onderwerpen/huren-en-wonen/inkomensgrenzen-huurprijsgrenzen-en-huurtoeslagparameters/maximale-huurprijsgrenzen">maximale huurprijsgrenzen</a>, gelezen 3 december 2026) schrijft dat huurcontracten die op of na 1 januari 2027 beginnen onder gereguleerde middenhuur vallen als de huur hoger is dan € 959,71 en de woning ten minste 144 punten heeft, en maximaal 186 punten heeft en/of een huur die niet hoger is dan € 1.263,32. De beginhuurprijs op de ingangsdatum van het contract bepaalt of een contract geliberaliseerd is, niet de huidige huur. Wat dit precies betekent voor een woning met meer dan 186 punten en een lagere beginhuur, hebben wij niet kunnen bevestigen: vraag het de Huurcommissie.</p>
+
   <h2>Maximale huurverhoging 2027: nog niet aangekondigd</h2>
   <p class="let">Stand 29 november 2026: de percentages voor de huurverhoging in 2027 zijn nog niet officieel bekend.</p>
   <p>Dat het nog niet bekend is, betekent dat elk getal dat u nu elders leest een schatting is. Wij noemen er geen. Ter vergelijking, wat de overheid voor 2026 aankondigde (15 december 2025): sociale huur maximaal 4,1%, middenhuur 6,1% en vrije sector 4,4%. Dat zijn geen cijfers voor 2027.</p>
@@ -95,7 +98,7 @@
     <li>Het is geen juridisch advies. Voor een bindende uitspraak: de Huurcommissie, uw gemeente of een jurist.</li>
   </ul>
 
-  <p class="ai">Bronnen: Volkshuisvesting Nederland, <a href="https://www.volkshuisvestingnederland.nl/documenten/2026/10/07/de-maximale-huurprijsgrenzen-zelfstandige-woningen-per-1-januari-2027">de maximale huurprijsgrenzen zelfstandige woningen per 1 januari 2027</a>; Huurcommissie (nieuwsbericht 29 oktober 2026); Staatsblad 2026, 267; Rijksoverheid, <a href="https://www.rijksoverheid.nl/ministeries/ministerie-van-volkshuisvesting-en-ruimtelijke-ordening/nieuws/2025/12/15/maximale-huurverhoging-2026-in-sociale-sector-41-middenhuur-61-en-vrije-sector-44">maximale huurverhoging 2026</a> (15 december 2025). Stand van de gegevens: 29 november 2026.</p>
+  <p class="ai">Bronnen: Volkshuisvesting Nederland, <a href="https://www.volkshuisvestingnederland.nl/documenten/2026/10/07/de-maximale-huurprijsgrenzen-zelfstandige-woningen-per-1-januari-2027">de maximale huurprijsgrenzen zelfstandige woningen per 1 januari 2027</a>; Volkshuisvesting Nederland, <a href="https://www.volkshuisvestingnederland.nl/onderwerpen/huren-en-wonen/inkomensgrenzen-huurprijsgrenzen-en-huurtoeslagparameters/maximale-huurprijsgrenzen">maximale huurprijsgrenzen</a> (gelezen 3 december 2026); Huurcommissie (nieuwsbericht 29 oktober 2026); Staatsblad 2026, 267; Rijksoverheid, <a href="https://www.rijksoverheid.nl/ministeries/ministerie-van-volkshuisvesting-en-ruimtelijke-ordening/nieuws/2025/12/15/maximale-huurverhoging-2026-in-sociale-sector-41-middenhuur-61-en-vrije-sector-44">maximale huurverhoging 2026</a> (15 december 2025). Stand van de gegevens: 29 november 2026.</p>
   <p class="ai">Deze pagina en de rekenhulp zijn gemaakt met hulp van AI (Claude). De grenzen en de indeling zijn bij de bronnen nagekeken en de rekenhulp is met testgevallen gecontroleerd.</p>
   <footer>Klaarwerk Studio · <a href="https://payhip.com/KlaarwerkStudio">payhip.com/KlaarwerkStudio</a></footer>
 </main>
@@ -108,7 +111,7 @@
     var seg, grens, t;
     if(p<=143){seg='Sociale huur';grens=S;t='Tot en met 143 punten: sociale huur. De bovengrens van dit segment is '+fmt(S)+' per maand.';}
     else if(p<=186){seg='Middenhuur';grens=M;t='144 tot en met 186 punten: gereguleerde middenhuur. De bovengrens van dit segment is '+fmt(M)+' per maand.';}
-    else{seg='Vrije sector';grens=null;t='Vanaf 187 punten is de huur vrij: het stelsel geeft hier geen maximale huur.';}
+    else{seg='Vrije sector';grens=null;t='Vanaf 187 punten is de huur in de regel vrij: het stelsel geeft hier geen maximale huur. Let op: ook de beginhuurprijs en de ingangsdatum van het contract tellen mee (zie hieronder).';}
     var extra='';
     if(grens!==null && h>0){
       extra=h>grens?'Uw huur van '+fmt(h)+' ligt boven de bovengrens van dit segment. Laat de puntentelling controleren.':'Uw huur van '+fmt(h)+' ligt op of onder de bovengrens van dit segment. De maximale huur bij uw punten kan lager zijn dan de bovengrens.';

@@ -74,8 +74,10 @@
   </div>
   <p>Heeft een woning minder dan 40 punten, dan is de grens gelijk aan die bij 40 punten: € 257,45 per maand (bron: dezelfde tabel).</p>
 
-  <h2>Let op bij 187 punten of meer</h2>
+  <h2>Let op bij 187 punten of meer, en bij de beginhuur</h2>
   <p>In de tabel staan ook bedragen vanaf 187 punten, tot en met 250. Bij zo'n woning geeft het stelsel in principe geen maximale huur: het is vrije sector. Het bedrag in de tabel is wel nodig bij de WOZ-opslag: in het voorbeeld van de Huurcommissie (nieuwsbericht 29 oktober 2026) is de maximale huur bij 218 punten € 1.489,26 en bij 186 punten € 1.263,32, en het verschil van € 225,94 is de opslag. Lees <a href="https://klaarwerkstudio.github.io/pagina/woz-opslag-2027-puntenstelsel.html">hoe de WOZ-opslag werkt</a> voordat u een bedrag uit dit deel van de tabel gebruikt.</p>
+
+  <p>Volkshuisvesting Nederland (<a href="https://www.volkshuisvestingnederland.nl/onderwerpen/huren-en-wonen/inkomensgrenzen-huurprijsgrenzen-en-huurtoeslagparameters/maximale-huurprijsgrenzen">maximale huurprijsgrenzen</a>, gelezen 3 december 2026) schrijft dat huurcontracten die op of na 1 januari 2027 beginnen onder gereguleerde middenhuur vallen als de huur hoger is dan € 959,71 en de woning ten minste 144 punten heeft, en maximaal 186 punten heeft en/of een huur die niet hoger is dan € 1.263,32. De beginhuurprijs op de ingangsdatum van het contract bepaalt of een contract geliberaliseerd is, niet de huidige huur. Wat dit precies betekent voor een woning met meer dan 186 punten en een lagere beginhuur, hebben wij niet kunnen bevestigen: vraag het de Huurcommissie.</p>
 
   <details id="tabel">
     <summary>De hele tabel: 40 tot en met 250 punten</summary>
@@ -324,7 +326,7 @@
     <li>Het is geen juridisch advies. Voor een bindende uitspraak: de Huurcommissie, uw gemeente of een jurist.</li>
   </ul>
 
-  <p class="ai">Bronnen: Volkshuisvesting Nederland, <a href="https://www.volkshuisvestingnederland.nl/documenten/2026/10/07/de-maximale-huurprijsgrenzen-zelfstandige-woningen-per-1-januari-2027">de maximale huurprijsgrenzen zelfstandige woningen per 1 januari 2027</a> (pdf en Excel, 7 oktober 2026); Huurcommissie (nieuwsbericht 29 oktober 2026); Staatsblad 2026, 267. Stand van de gegevens: 2 december 2026.</p>
+  <p class="ai">Bronnen: Volkshuisvesting Nederland, <a href="https://www.volkshuisvestingnederland.nl/documenten/2026/10/07/de-maximale-huurprijsgrenzen-zelfstandige-woningen-per-1-januari-2027">de maximale huurprijsgrenzen zelfstandige woningen per 1 januari 2027</a> (pdf en Excel, 7 oktober 2026); Volkshuisvesting Nederland, <a href="https://www.volkshuisvestingnederland.nl/onderwerpen/huren-en-wonen/inkomensgrenzen-huurprijsgrenzen-en-huurtoeslagparameters/maximale-huurprijsgrenzen">maximale huurprijsgrenzen</a> (gelezen 3 december 2026); Huurcommissie (nieuwsbericht 29 oktober 2026); Staatsblad 2026, 267. Stand van de gegevens: 2 december 2026.</p>
   <p class="ai">Deze pagina en de rekenhulp zijn gemaakt met hulp van AI (Claude). De bedragen zijn uit de officiële tabel overgenomen en met het Excelbestand van dezelfde bron vergeleken, de rekenhulp is met testgevallen gecontroleerd.</p>
   <footer>Klaarwerk Studio · <a href="https://payhip.com/KlaarwerkStudio">payhip.com/KlaarwerkStudio</a></footer>
 </main>
@@ -342,7 +344,7 @@
     if(p<40) t='Sociale huur. Onder de 40 punten geldt het bedrag van 40 punten.';
     else if(p<=143) t='Sociale huur (tot en met 143 punten).';
     else if(p<=186) t='Gereguleerde middenhuur (144 tot en met 186 punten).';
-    else t='Vrije sector (vanaf 187 punten): in principe geeft het stelsel dan geen maximale huur. Dit bedrag uit de tabel gebruikt de Huurcommissie bij de WOZ-opslag.';
+    else t='Vrije sector (vanaf 187 punten): in principe geeft het stelsel dan geen maximale huur; de beginhuurprijs telt ook mee (zie de uitleg op deze pagina). Dit bedrag uit de tabel gebruikt de Huurcommissie bij de WOZ-opslag.';
     return {bedrag:b,seg:segment(p),tekst:t};
   }
   function puntenNodig(h){
