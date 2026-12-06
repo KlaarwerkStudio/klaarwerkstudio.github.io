@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sticker reward chart printable with your pupils' names: free A4</title>
+<meta name="description" content="Free sticker reward charts for the classroom: type your pupils' names and print a chart for every child on A4, 4 or 2 per sheet, or one chart for the whole class. No sign-up.">
+<style>
+  :root{--bg:#F4EFE6;--ink:#1E2326;--teal:#1F4E5A;--terra:#E07A5F;--muted:#5A6064;--card:#ffffff;--geel:#FFF2CC}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1b2124;--ink:#eef1f2;--teal:#8fc3cc;--terra:#e8957f;--muted:#aab3b8;--card:#242c30;--geel:#3a3523}}
+  :root[data-theme="dark"]{--bg:#1b2124;--ink:#eef1f2;--teal:#8fc3cc;--terra:#e8957f;--muted:#aab3b8;--card:#242c30;--geel:#3a3523}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Arial,sans-serif;line-height:1.6}
+  main{max-width:680px;margin:0 auto;padding:24px 16px 48px}
+  h1{font-family:Georgia,serif;color:var(--teal);font-size:30px;line-height:1.2;margin:8px 0 12px}
+  h2{font-family:Georgia,serif;color:var(--teal);font-size:21px;margin:28px 0 8px}
+  p,li{font-size:16px}
+  .lead{font-size:18px}
+  .box{background:var(--card);border-radius:12px;padding:16px 18px;margin:16px 0}
+  .btn{display:inline-block;background:var(--terra);color:#fff;text-decoration:none;padding:12px 18px;border-radius:10px;font-weight:600;margin:6px 6px 6px 0;border:0;font-size:16px;font-family:inherit;cursor:pointer}
+  .btn.alt{background:transparent;color:var(--teal);border:2px solid var(--teal)}
+  ul{padding-left:20px}
+  .ai{font-size:14px;color:var(--muted)}
+  footer{margin-top:36px;font-size:14px;color:var(--muted);border-top:1px solid var(--muted);padding-top:12px}
+  a{color:var(--teal)}
+  img{max-width:100%;height:auto;border-radius:10px;display:block}
+  label{display:block;font-weight:600;margin:10px 0 4px}
+  textarea,input[type=text]{width:100%;box-sizing:border-box;font-size:16px;padding:8px 10px;border-radius:8px;border:1px solid var(--muted);background:var(--geel);color:var(--ink);font-family:inherit}
+  textarea{min-height:170px}
+  .keus{display:flex;flex-direction:column;gap:2px;margin:4px 0}
+  .keus label{font-weight:400;margin:0}
+  .teller{font-size:14px;color:var(--muted)}
+  .voorbeeld{overflow-x:auto;background:#fff;border-radius:8px;margin-top:12px;padding:8px}
+  /* de bladen: altijd zwart op wit */
+  .blad{color:#1E2326;background:#fff;font-family:Inter,Arial,sans-serif;width:186mm;height:270mm;box-sizing:border-box;position:relative;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #bladen .blad+.blad{display:none}
+  .bk{border-bottom:2px solid #1F4E5A;padding-bottom:2mm;margin-bottom:3mm}
+  .bt{font-family:Georgia,serif;font-weight:700;color:#1F4E5A;font-size:19pt;line-height:1.1}
+  .bs{font-size:8pt;color:#5A6064}
+  .bf{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;font-size:7pt;color:#5A6064;border-top:1px solid #ccc;padding-top:1mm}
+  .raster{display:grid;gap:0;border-left:0.3mm solid #6b7378;border-top:0.3mm solid #6b7378}
+  .raster div{border-right:0.3mm solid #6b7378;border-bottom:0.3mm solid #6b7378;font-size:6.5pt;color:#8a9094;padding:0.6mm 0 0 0.8mm;box-sizing:border-box;position:relative}
+  .raster div.ster{background:#F1ECE2}
+  .raster div.ster::after{content:"★ done";position:absolute;right:1mm;bottom:1mm;font-size:7pt;font-weight:700;color:#1F4E5A}
+  .kaarten{display:grid;height:240mm}
+  .kaart{border:0.3mm dashed #8a9094;padding:5mm 6mm;box-sizing:border-box}
+  .kt{font-family:Georgia,serif;font-weight:700;color:#1F4E5A;font-size:12pt}
+  .kn{display:flex;gap:2mm;align-items:flex-end;font-size:8.5pt;color:#5A6064;margin:2mm 0 3mm}
+  .kn span{flex:1;border-bottom:0.3mm solid #1E2326;color:#1E2326;font-size:12pt;font-weight:600;min-height:6mm;line-height:1.2}
+  .kb{display:flex;gap:2mm;align-items:flex-end;font-size:8.5pt;color:#5A6064;margin-top:4mm}
+  .kb span{flex:1;border-bottom:0.3mm solid #1E2326;color:#1E2326;font-size:10pt;min-height:5mm}
+  table.kl{border-collapse:collapse;width:100%;table-layout:fixed}
+  table.kl th,table.kl td{border:0.3mm solid #6b7378;height:14mm;font-size:9pt;padding:0 1.5mm;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  table.kl th{background:#ECE6DA;height:7mm;font-size:8pt}
+  .bv{display:flex;gap:5mm;margin:0 0 3mm}
+  .bv div{flex:1;border-bottom:1px solid #1E2326;font-size:8pt;color:#5A6064;min-height:6mm}
+  .bv span{display:block;color:#1E2326;font-size:10pt}
+  @page{size:A4;margin:12mm}
+  @media print{
+    body{background:#fff}
+    main>*{display:none !important}
+    main{padding:0;max-width:none}
+    main>#maak{display:block !important;background:none;padding:0;margin:0}
+    #maak>*{display:none !important}
+    #maak>.voorbeeld{display:block !important;overflow:visible;padding:0;margin:0;height:auto !important}
+    #bladen{transform:none !important}
+    #bladen .blad+.blad{display:block}
+    .blad{break-after:page;page-break-after:always}
+    .blad:last-child{break-after:auto;page-break-after:auto}
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="ai">Klaarwerk Studio · for teachers</p>
+  <h1>Sticker reward chart printable, with names</h1>
+  <p class="lead">A sticker chart for every pupil, with their name already on it. Type your class list, choose a layout and print the whole set on A4 in one go. No account, no download, no editing a template thirty times.</p>
+
+  <section class="box" id="maak">
+    <h2 style="margin-top:4px">Make the charts</h2>
+    <div class="keus" role="radiogroup" aria-label="Chart layout">
+      <label><input type="radio" name="vorm" value="4" checked> 4 charts per sheet, 20 boxes each</label>
+      <label><input type="radio" name="vorm" value="2"> 2 charts per sheet, 30 boxes each</label>
+      <label><input type="radio" name="vorm" value="k"> One chart for the class: 15 pupils per sheet, 10 boxes</label>
+    </div>
+    <label for="namen">Names, one per line (up to 30)</label>
+    <textarea id="namen" placeholder="For example:&#10;Pupil 1&#10;Pupil 2&#10;Pupil 3" spellcheck="false"></textarea>
+    <div class="teller" id="teller"></div>
+    <label for="beloning">Reward (optional)</label>
+    <input type="text" id="beloning" maxlength="40" placeholder="for example: choose the class game">
+    <p style="margin:14px 0 4px"><button class="btn" type="button" id="print">Print the charts</button></p>
+    <p class="ai">The names stay in your browser. They are not sent anywhere and not saved: close this page and they are gone. Print on A4 at 100% scale. Below is a preview of sheet 1.</p>
+    <div class="voorbeeld" aria-label="Preview of sheet 1"><div id="bladen"></div></div>
+  </section>
+
+  <h2>Which layout suits your class?</h2>
+  <ul>
+    <li><strong>4 per sheet, 20 boxes:</strong> for a short goal, say two weeks. Small enough for a desk or a tray. Boxes of 16 by 18 mm.</li>
+    <li><strong>2 per sheet, 30 boxes:</strong> for a longer goal, with a line for the reward the pupil chooses. Boxes of 17 by 19 mm.</li>
+    <li><strong>One chart for the class:</strong> for the wall, 15 pupils per sheet with 10 boxes of 14 mm. For 30 pupils you print two sheets.</li>
+  </ul>
+  <p>Every box fits a 12 mm round sticker or a stamp. The last box has a star: that is where the chart is full.</p>
+
+  <h2>Keeping it fair and simple</h2>
+  <ul>
+    <li>Agree beforehand what earns a sticker, and write it on the board.</li>
+    <li>Pick rewards that cost nothing: first out to play, choosing the class game, reading to the class.</li>
+    <li>Send the chart home when it is full, and start a new one.</li>
+  </ul>
+
+  <h2>Also free</h2>
+  <ul>
+    <li><a href="class-attendance-sheet-printable.html">Class attendance sheet with names</a>: an A4 register per lesson or per week, the same way.</li>
+  </ul>
+
+  <p class="ai">This page and the charts were made with the help of AI (Claude) and checked for size and text. Spotted a mistake? Let us know through the shop.</p>
+  <footer>Klaarwerk Studio · <a href="https://payhip.com/KlaarwerkStudio">payhip.com/KlaarwerkStudio</a></footer>
+</main>
+<script>
+(function(){
+  var MAX=30, $=function(id){return document.getElementById(id)};
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function vorm(){return document.querySelector('input[name=vorm]:checked').value}
+  function lijst(){return $('namen').value.split(/\r?\n/).map(function(s){return s.trim()}).filter(Boolean)}
+  var VOET='<div class="bf"><span>Klaarwerk Studio · payhip.com/KlaarwerkStudio</span><span>Made with the help of AI (Claude)</span></div>';
+  function raster(kol,rij,b,h){
+    var s='<div class="raster" style="grid-template-columns:repeat('+kol+','+b+'mm);grid-template-rows:repeat('+rij+','+h+'mm);width:'+(kol*b)+'mm">';
+    for(var i=1;i<=kol*rij;i++)s+='<div'+(i===kol*rij?' class="ster"':'')+'>'+i+'</div>';
+    return s+'</div>';
+  }
+  function kaart(naam,v,bel){
+    var r=v==='4'?raster(5,4,16,18):raster(10,3,17,19);
+    return '<div class="kaart"><div class="kt">Reward chart</div><div class="kn">Name:<span>'+esc(naam)+'&nbsp;</span></div>'+r+
+      (v==='2'?'<div class="kb">My reward:<span>'+esc(bel)+'&nbsp;</span></div>':(bel?'<div class="kb">Reward:<span>'+esc(bel)+'</span></div>':''))+'</div>';
+  }
+  function kop(t,s){return '<div class="bk"><div class="bt">'+t+'</div><div class="bs">'+s+'</div></div>'}
+  function bouw(){
+    var v=vorm(), alle=lijst(), n=alle.slice(0,MAX), bel=$('beloning').value.trim(), h='';
+    if(v==='k'){
+      var bladen=Math.max(1,Math.ceil(n.length/15));
+      for(var b=0;b<bladen;b++){
+        h+='<div class="blad">'+kop('Class reward chart','15 pupils per sheet · 10 boxes per pupil (14 mm, for 12 mm round stickers)'+(bladen>1?' · sheet '+(b+1)+' of '+bladen:''))+
+          '<div class="bv"><div>Class<span>&nbsp;</span></div><div>Period<span>&nbsp;</span></div><div>Reward at 10 boxes<span>'+esc(bel)+'&nbsp;</span></div></div>'+
+          '<table class="kl"><colgroup><col style="width:46mm">'+new Array(11).join('<col>')+'</colgroup><thead><tr><th style="text-align:left">Pupil</th>';
+        for(var i=1;i<=10;i++)h+='<th>'+i+'</th>';
+        h+='</tr></thead><tbody>';
+        for(var r=0;r<15;r++){var nm=n[b*15+r]||'';h+='<tr><td>'+esc(nm)+'</td>'+new Array(11).join('<td></td>')+'</tr>'}
+        h+='</tbody></table>'+VOET+'</div>';
+      }
+    }else{
+      var per=v==='4'?4:2, kaarten=n.length?n:new Array(per).fill(''), nb=Math.ceil(kaarten.length/per);
+      for(var b2=0;b2<nb;b2++){
+        h+='<div class="blad">'+kop('Reward charts, '+per+' per sheet',(v==='4'?'20 boxes per chart (16 × 18 mm)':'30 boxes per chart (17 × 19 mm)')+' · cut along the dotted line'+(nb>1?' · sheet '+(b2+1)+' of '+nb:''))+
+          '<div class="kaarten" style="grid-template-columns:'+(v==='4'?'1fr 1fr':'1fr')+';grid-template-rows:1fr 1fr">';
+        for(var k=0;k<per;k++)h+=kaart(kaarten[b2*per+k]||'',v,bel);
+        h+='</div>'+VOET+'</div>';
+      }
+    }
+    $('bladen').innerHTML=h;
+    var aantal=$('bladen').children.length;
+    $('teller').textContent=n.length+' of 30 names'+(alle.length>MAX?' (only the first 30 go on the charts)':'')+' · '+aantal+(aantal===1?' sheet':' sheets')+' A4. Leave it empty to print blank charts.';
+    schaal();
+  }
+  function schaal(){
+    var b=$('bladen'), box=b.parentNode; b.style.transform='none'; box.style.height='';
+    var bw=b.firstChild.offsetWidth, aw=box.clientWidth-16;
+    b.style.transformOrigin='top left';
+    if(aw>0&&bw>aw){var f=aw/bw; b.style.transform='scale('+f+')'; box.style.height=(b.firstChild.offsetHeight*f+16)+'px'}
+  }
+  $('namen').addEventListener('input',bouw); $('beloning').addEventListener('input',bouw);
+  Array.prototype.forEach.call(document.querySelectorAll('input[name=vorm]'),function(r){r.addEventListener('change',bouw)});
+  window.addEventListener('resize',schaal);
+  window.addEventListener('beforeprint',function(){$('bladen').style.transform='none';$('bladen').parentNode.style.height=''});
+  window.addEventListener('afterprint',schaal);
+  $('print').addEventListener('click',function(){window.print()});
+  bouw();
+})();
+</script>
+<script data-goatcounter="https://klaarwerkstudio.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
