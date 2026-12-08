@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jaarverslag VvE schrijven: opzet en tekst om in te vullen</title>
+<meta name="description" content="Een jaarverslag voor de vergadering van eigenaars in tien minuten: vul de gegevens in en u krijgt een conceptverslag om te kopiëren of te printen. Met uitleg wat erin hoort.">
+<link rel="stylesheet" href="style.css">
+<style>
+.jv{background:var(--sand);padding:16px 18px;border-radius:8px}
+.jv label{display:block;font-weight:600;margin:10px 0}
+.jv input,.jv textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:8px;font-size:17px;font-family:inherit;border:1px solid #b8c4c1;border-radius:6px;background:#fff}
+.jv textarea{min-height:70px}
+.jvuit{white-space:pre-wrap;background:#fff;border:2px solid var(--teal);border-radius:8px;padding:14px 16px;margin:12px 0;font-size:16px;line-height:1.5}
+.knop{display:inline-block;background:var(--amber);color:var(--ink);font-size:18px;font-weight:700;padding:12px 24px;border:0;border-radius:40px;cursor:pointer;margin-right:8px}
+@media print{header,footer,main>*:not(.printdeel){display:none!important}.printdeel{display:block!important}.jvuit{border:0;padding:0;font-size:12pt}}
+</style>
+</head>
+<body>
+<header><a href="index.html">Klaarwerk Studio</a> &nbsp;·&nbsp; hulpmiddelen voor besturen van VvE's en verenigingen</header>
+<main>
+<h1>Jaarverslag VvE schrijven: opzet en tekst om in te vullen</h1>
+<p>Het bestuur legt de vergadering van eigenaars na afloop van het jaar verantwoording af. Een goed jaarverslag is kort en geeft vier dingen: wat er is gedaan, wat het heeft gekost, hoe het reservefonds ervoor staat en wat er komt. Vul hieronder uw gegevens in; u krijgt een conceptverslag dat u kunt kopiëren of printen. Er wordt niets verstuurd of opgeslagen: alles blijft in uw browser.</p>
+
+<form class="jv" id="jv" onsubmit="return false">
+<label>Naam VvE<input type="text" id="a1" value="VvE Voorbeeldstraat 1-12"></label>
+<label>Boekjaar<input type="text" id="a2" value="2026"></label>
+<label>Aantal appartementen<input type="number" id="a3" min="1" value="12"></label>
+<label>Wat is er dit jaar gedaan? (één punt per regel)<textarea id="a4">Schilderwerk voorzijde afgerond
+Nieuwe verzekering afgesloten
+Twee vergaderingen van eigenaars gehouden</textarea></label>
+<label>Totale uitgaven in het jaar (&euro;)<input type="number" id="a5" min="0" step="any" value="17900"></label>
+<label>Begroot voor het jaar (&euro;)<input type="number" id="a6" min="0" step="any" value="18220"></label>
+<label>Saldo reservefonds aan het einde van het jaar (&euro;)<input type="number" id="a7" step="any" value="44820"></label>
+<label>Plannen voor komend jaar (één punt per regel)<textarea id="a8">Dakinspectie laten uitvoeren
+Meerjarenonderhoudsplan laten bijwerken</textarea></label>
+<label>Naam bestuur of secretaris (voor de ondertekening)<input type="text" id="a9" value="Het bestuur"></label>
+</form>
+
+<div class="printdeel">
+<h2>Uw conceptverslag</h2>
+<div class="jvuit" id="jvuit" aria-live="polite"></div>
+</div>
+<p><button class="knop" type="button" id="kopieer">Tekst kopi&euml;ren</button><button class="knop" type="button" onclick="window.print()">Printen</button></p>
+<p class="klein" id="kopmsg"></p>
+
+<h2>Wat hoort er in een jaarverslag?</h2>
+<ol>
+<li><strong>Een korte terugblik:</strong> wat is er gedaan en besloten.</li>
+<li><strong>De cijfers:</strong> uitgaven tegenover de begroting, met een zin over het verschil.</li>
+<li><strong>Het reservefonds:</strong> het saldo aan het eind van het jaar en wat u ermee van plan bent.</li>
+<li><strong>De plannen</strong> voor het komende jaar.</li>
+<li><strong>Het verzoek aan de vergadering:</strong> het verslag en de jaarrekening goedkeuren, na het advies van de kascommissie.</li>
+</ol>
+<div class="box"><strong>Let op.</strong> Wat uw splitsingsakte en splitsingsreglement vragen, gaat voor. Dit conceptverslag is een voorbeeld en geen jaarrekening: de jaarrekening zelf (balans en exploitatierekening) maakt de penningmeester of beheerder apart. Deze pagina geeft geen juridisch of fiscaal advies.</div>
+
+<h2>Meer hulp voor het bestuur</h2>
+<p>Het <a href="https://payhip.com/b/17auM">Bestuurspakket voor VvE's en verenigingen</a> heeft een Word-sjabloon voor het jaarverslag, notulen, kascommissie-rapport en Excel-bladen voor begroting en reservefonds.</p>
+<p><a href="checklist-kascommissie-vve.html">Checklist kascommissie</a> · <a href="begroting-vve-maken.html">Begroting maken</a> · <a href="reservefonds-vve-berekenen.html">Reservefonds berekenen</a> · <a href="index.html">Alle pagina's</a></p>
+<p class="klein">Deze pagina is gemaakt met hulp van AI en nagelezen op volledigheid. Het zijn voorbeelden en geen juridisch advies.</p>
+</main>
+<footer>Klaarwerk Studio · <a href="https://payhip.com/KlaarwerkStudio">payhip.com/KlaarwerkStudio</a></footer>
+<script>
+(function(){
+var el=function(i){return document.getElementById(i)};
+var eur=function(x){var r=Math.round(x);return (r<0?'−':'')+'€ '+Math.abs(r).toLocaleString('nl-NL')};
+function lijst(t){return t.split('\n').map(function(x){return x.trim()}).filter(Boolean).map(function(x){return '- '+x}).join('\n')}
+function maak(){
+var naam=el('a1').value.trim()||'[naam VvE]',jaar=el('a2').value.trim()||'[jaar]',n=parseInt(el('a3').value,10);
+var u=parseFloat(el('a5').value),b=parseFloat(el('a6').value),s=parseFloat(el('a7').value);
+var t='Jaarverslag '+jaar+' van '+naam+'\n\n';
+t+='Aan de leden van de vergadering van eigenaars'+(n>0?' ('+n+' appartementen)':'')+'\n\n';
+t+='1. Terugblik\nIn '+jaar+' is het volgende gedaan:\n'+(lijst(el('a4').value)||'- [vul in]')+'\n\n';
+t+='2. De cijfers\n';
+if(!isNaN(u)&&!isNaN(b)){var v=u-b;t+='De uitgaven bedroegen '+eur(u)+' tegenover een begroting van '+eur(b)+'. '+(v===0?'Dat is gelijk aan de begroting.':(v<0?'Dat is '+eur(-v)+' lager dan begroot.':'Dat is '+eur(v)+' hoger dan begroot. Toelichting: [vul in].'))+'\n\n'}else{t+='[Vul de uitgaven en de begroting in.]\n\n'}
+t+='3. Reservefonds\n';
+if(!isNaN(s)){t+='Het saldo van het reservefonds was aan het einde van '+jaar+' '+eur(s)+'.\n\n'}else{t+='[Vul het saldo van het reservefonds in.]\n\n'}
+t+='4. Plannen voor komend jaar\n'+(lijst(el('a8').value)||'- [vul in]')+'\n\n';
+t+='5. Verzoek aan de vergadering\nWij vragen de vergadering dit verslag en de jaarrekening goed te keuren, na het advies van de kascommissie.\n\n';
+t+='Namens het bestuur,\n'+(el('a9').value.trim()||'Het bestuur')+'\n\n';
+t+='(Concept, gemaakt met een invulhulp van Klaarwerk Studio; AI-gemaakt, geen juridisch advies.)';
+el('jvuit').textContent=t;}
+el('jv').addEventListener('input',maak);maak();
+el('kopieer').addEventListener('click',function(){var m=el('kopmsg');var t=el('jvuit').textContent;
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){m.textContent='Gekopieerd.'},function(){m.textContent='Kopiëren lukt niet: selecteer de tekst zelf.'})}else{m.textContent='Kopiëren lukt niet: selecteer de tekst zelf.'}});
+})();
+</script>
+<script data-goatcounter="https://klaarwerkstudio.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
