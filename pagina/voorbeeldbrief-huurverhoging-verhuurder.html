@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Voorbeeldbrief huurverhoging voor verhuurders: invullen en printen</title>
-<meta name="description" content="Voorbeeldbrief voor een huurverhoging: vul de gegevens in, de nieuwe huur wordt berekend en u print de brief. Met de termijnen (twee maanden vooraf), de maxima voor 2026 en wat voor 2027 nog niet bekend is. Voor kleine verhuurders.">
+<meta name="description" content="Voorbeeldbrief voor een huurverhoging: vul de gegevens in, de nieuwe huur wordt berekend en u print de brief. Met de termijnen (twee maanden vooraf), de maxima voor 2027 (middenhuur en vrije sector) en wat nog niet bekend is. Voor kleine verhuurders.">
 <style>
   :root{--bg:#F5F1E9;--ink:#1d2733;--navy:#17324d;--accent:#b85a14;--muted:#566272;--card:#ffffff;--geel:#fff4d6;--ok:#1f6b3a;--let:#8a4b00}
   @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#14202c;--ink:#eef1f4;--navy:#9cc3e8;--accent:#f0a068;--muted:#aab4c0;--card:#1d2c3b;--geel:#3a3523;--ok:#7fd49b;--let:#f0b86a}}
@@ -65,14 +65,15 @@
   </div>
 
   <h2>Hoeveel mag de huur omhoog?</h2>
-  <p class="let">Stand 1 december 2026: de maximale huurverhoging voor 2027 is nog niet officieel bekend. Reken niet op een percentage voor 2027 voordat de overheid het aankondigt.</p>
-  <p>Ter vergelijking, de maxima voor 2026 (Rijksoverheid, 15 december 2025):</p>
-  <div class="tabwrap"><table aria-label="Maxima 2026">
-    <tr><th>Soort huur</th><th class="r">Maximum 2026</th></tr>
-    <tr><td>Sociale huur, per 1 juli 2026</td><td class="r">4,1%</td></tr>
-    <tr><td>Middenhuur, per 1 januari 2026</td><td class="r">6,1%</td></tr>
-    <tr><td>Vrije sector, per 1 januari 2026</td><td class="r">4,4%</td></tr>
+  <p class="let">Stand 14 december 2026. Bron: Rijksoverheid, <a href="https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/woning-huren/maximale-huurverhoging-middenhuur-2027">middenhuur 2027</a> en <a href="https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/woning-huren/maximale-huurverhoging-vrijesectorhuur-2027">vrije sector 2027</a>, beide gepubliceerd op 11 december 2026 en door ons gelezen op 14 december 2026.</p>
+  <div class="tabwrap"><table aria-label="Maxima 2027">
+    <tr><th>Soort huur</th><th class="r">Maximum</th></tr>
+    <tr><td>Middenhuur, 2027</td><td class="r">5,2%</td></tr>
+    <tr><td>Vrije sector, vanaf 1 januari 2027</td><td class="r">4,1%</td></tr>
+    <tr><td>Sociale huur, tot 1 juli 2027</td><td class="r">4,1%</td></tr>
+    <tr><td>Sociale huur, vanaf 1 juli 2027</td><td class="r">nog niet bekend</td></tr>
   </table></div>
+  <p>Het sociale maximum van 4,1% geldt van 1 juli 2026 tot 1 juli 2027 (Rijksoverheid, 15 december 2025). Bij sociale huur hangt de toegestane verhoging ook af van de huur en het inkomen.</p>
   <ul>
     <li>Een huurverhoging mag maximaal één keer per jaar.</li>
     <li>Vraagt u meer dan het maximum, dan geldt toch het maximum.</li>
@@ -143,7 +144,7 @@
     var m='';
     var t2=minTweeMaanden(dt,ig);
     if(t2===false)m+='<div class="waar w">De ingangsdatum ligt minder dan twee maanden na de datum van de brief. Het voorstel moet minstens twee maanden vóór de ingangsdatum bij de huurder zijn.</div>';
-    if(ok&&p>10)m+='<div class="waar w">Dit percentage ligt ver boven de maxima van 2026 (4,1% tot 6,1%). Controleer het wettelijk maximum.</div>';
+    if(ok&&p>10)m+='<div class="waar w">Dit percentage ligt ver boven de maxima (4,1% tot 6,1% in 2026, 4,1% en 5,2% in 2027). Controleer het wettelijk maximum.</div>';
     $('meld').innerHTML=m;
     var h='<p>'+leeg($('vn').value,'Naam verhuurder')+'<br>'+leeg($('va').value,'Adres verhuurder')+'<br>'+leeg($('pl').value,'Plaats')+', '+(datum(dt)||'[datum]')+'</p>'+
     '<p>Aan: '+leeg($('hn').value,'Naam huurder')+'<br><strong>Betreft: voorstel tot huurverhoging per '+(datum(ig)||'[ingangsdatum, minstens twee maanden na de verzenddatum]')+'</strong></p>'+
