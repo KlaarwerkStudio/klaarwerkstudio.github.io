@@ -3,16 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reservefonds VvE berekenen: zo doet u dat (met gratis rekenhulp)</title>
-<meta name="description" content="Hoeveel moet een VvE jaarlijks reserveren voor groot onderhoud? Zo rekent u uw reservefonds tien jaar vooruit, met een voorbeeld en een gratis Excel-rekenhulp.">
+<title>Reservefonds VvE: 0,5% van de herbouwwaarde berekenen (met rekenhulp)</title>
+<meta name="description" content="Wat moet een VvE jaarlijks reserveren voor groot onderhoud? Vul de herbouwwaarde in en zie het minimum van 0,5% per jaar, plus een rekenhulp die uw reservefonds tien jaar vooruit rekent.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header><a href="index.html">Klaarwerk Studio</a> &nbsp;·&nbsp; hulpmiddelen voor besturen van VvE's en verenigingen</header>
 <main>
-<h1>Reservefonds VvE berekenen: zo doet u dat</h1>
+<h1>Reservefonds VvE berekenen: 0,5% van de herbouwwaarde en tien jaar vooruit</h1>
 <p>Het reservefonds van een VvE betaalt het grote onderhoud: dak, lift, schilderwerk, riolering. De vraag van elk bestuur is simpel: blijft er over tien jaar nog genoeg in de pot? Hieronder ziet u hoe u dat zelf narekent.</p>
 <p><a class="cta" href="https://payhip.com/b/1OuJp">Gratis rekenhulp (Excel) downloaden</a><br><span class="klein">Rekent uw fonds tien jaar vooruit, met grafiek en een toets aan het wettelijk minimum.</span></p>
+<h2>Minimum per jaar: 0,5% van de herbouwwaarde</h2>
+<form id="mn" class="rk" onsubmit="return false">
+<label>Herbouwwaarde van het gebouw (&euro;, staat op het polisblad van de opstalverzekering)<input id="mh" type="number" min="0" step="any" inputmode="decimal" placeholder="bijvoorbeeld 1100000"></label>
+<label>Aantal appartementen (niet verplicht)<input id="ma" type="number" min="1" step="1" inputmode="numeric" placeholder="bijvoorbeeld 12"></label>
+</form>
+<p id="mnuit" class="box" aria-live="polite">Vul de herbouwwaarde in en u ziet direct het minimum per jaar.</p>
+<p class="klein">Dit is de ondergrens van 0,5% volgens de Rijksoverheid, voor een VvE zonder meerjarenonderhoudsplan. Het bedrag per appartement is een gemiddelde: wat u echt betaalt hangt af van uw breukdeel in de splitsingsakte. Er wordt niets verstuurd of opgeslagen. Geen juridisch advies.</p>
+<script>
+(function(){var h=document.getElementById('mh'),a=document.getElementById('ma'),o=document.getElementById('mnuit');
+function f(x){return x.toLocaleString('nl-NL',{minimumFractionDigits:0,maximumFractionDigits:0});}
+function u(){var v=parseFloat(h.value),n=parseInt(a.value,10);
+if(!(v>0)){o.textContent='Vul de herbouwwaarde in en u ziet direct het minimum per jaar.';return;}
+var j=v*0.005,t='Minimaal \u20ac '+f(j)+' per jaar (\u20ac '+f(j/12)+' per maand) voor het hele gebouw.';
+if(n>0){t+=' Gemiddeld \u20ac '+f(j/12/n)+' per appartement per maand.';}
+o.textContent=t;}
+h.addEventListener('input',u);a.addEventListener('input',u);})();
+</script>
 <h2>Wat vraagt de wet?</h2>
 <p>Een VvE moet jaarlijks geld reserveren voor groot onderhoud. Volgens de <a href="https://www.rijksoverheid.nl/onderwerpen/huis-kopen/vraag-en-antwoord/vve-geld-reserveren-groot-onderhoud">Rijksoverheid</a> besluit de vergadering van eigenaars hoe de VvE daaraan voldoet: op basis van een meerjarenonderhoudsplan (MJOP) of met minimaal 0,5% van de herbouwwaarde van het gebouw per jaar. De herbouwwaarde staat meestal op de opstalverzekering.</p>
 <div class="box"><strong>Let op.</strong> Heeft uw VvE een goed meerjarenonderhoudsplan, kijk dan wat dat plan voor uw gebouw vraagt; de 0,5% is dan niet het uitgangspunt. Controleer altijd uw splitsingsreglement en de actuele regels. Deze pagina is geen juridisch advies.</div>
