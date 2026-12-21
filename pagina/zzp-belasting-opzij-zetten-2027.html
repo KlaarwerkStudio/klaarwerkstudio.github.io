@@ -48,7 +48,7 @@
     </div>
     <div class="uitkomst">
       <div>Zet elke maand opzij</div>
-      <div class="getal" id="maand">€ 932</div>
+      <div class="getal" id="maand">€ 929</div>
       <div class="ai">voor inkomstenbelasting en Zvw samen</div>
     </div>
     <table aria-label="Berekening per jaar">
@@ -73,9 +73,9 @@
   <ul>
     <li>Haal je het urencriterium, dan gaat er eerst <strong>€ 900 zelfstandigenaftrek</strong> af.</li>
     <li>Over wat overblijft gaat de <strong>MKB-winstvrijstelling van 12,7%</strong> eraf.</li>
-    <li>Over de rest betaal je inkomstenbelasting in drie schijven: <strong>35,84%</strong> tot € 39.247, <strong>38,02%</strong> tot € 78.426 en <strong>49,50%</strong> daarboven.</li>
-    <li>Daar gaan de <strong>algemene heffingskorting</strong> (tot € 3.154) en de <strong>arbeidskorting</strong> (tot € 5.813) weer af.</li>
-    <li>Daarbij komt de <strong>Zvw-bijdrage van 5,02%</strong> over je inkomen tot € 82.547. Die komt als aparte aanslag, vaak pas een jaar later.</li>
+    <li>Over de rest betaal je inkomstenbelasting in drie schijven: <strong>35,84%</strong> tot € 39.337, <strong>38,02%</strong> tot € 80.819 en <strong>49,50%</strong> daarboven.</li>
+    <li>Daar gaan de <strong>algemene heffingskorting</strong> (tot € 3.164) en de <strong>arbeidskorting</strong> (tot € 5.791) weer af.</li>
+    <li>Daarbij komt de <strong>Zvw-bijdrage van 5,02%</strong> over je inkomen tot € 82.543. Die komt als aparte aanslag, vaak pas een jaar later.</li>
   </ul>
 
   <h2>Wat deze rekenaar niet doet</h2>
@@ -87,7 +87,7 @@
 
   <h2>Stand van de cijfers</h2>
   <p>Stand 15 december 2026: de Eerste Kamer heeft het Belastingplan 2027 op 15 december aangenomen (<a href="https://www.eerstekamer.nl/wetsvoorstel/37022_belastingplan_2027">eerstekamer.nl, wetsvoorstel 37.022</a>), in de vorm waarin de Tweede Kamer het op 12 november aannam. Deze cijfers gelden vanaf 1 januari 2027. Verandert er later iets, dan passen we deze pagina en de downloads aan.</p>
-  <p class="ai">Bronnen: <a href="https://berthub.eu/tkconv/document.html?nummer=2026D56417">amendement nr. 42 (Kamerstuk 37 022)</a>, <a href="https://berthub.eu/tkconv/document.html?nummer=2026D57504">amendement nr. 80</a>, <a href="https://www.taxlive.nl/nl/documenten/vn-vandaag/tweede-kamer-toch-akkoord-met-pakket-belastingplan-2027-en-novelle-box-3/">Taxlive over de stemming van 12 november</a>, Fiscale sleuteltabel 2027 (rijksfinancien.nl). De Zvw-bijdrage is een raming uit de begroting van VWS; de grenzen van de arbeidskorting zijn afgeleid van 2026.</p>
+  <p class="ai">Bronnen: <a href="https://berthub.eu/tkconv/document.html?nummer=2026D56417">amendement nr. 42 (Kamerstuk 37 022)</a>, <a href="https://berthub.eu/tkconv/document.html?nummer=2026D57504">amendement nr. 80</a>, <a href="https://www.taxlive.nl/nl/documenten/vn-vandaag/tweede-kamer-toch-akkoord-met-pakket-belastingplan-2027-en-novelle-box-3/">Taxlive over de stemming van 12 november</a>, Fiscale sleuteltabel 2027 (rijksfinancien.nl). Bedragen 2027 (schijfgrenzen, heffingskortingen, Zvw) bijgewerkt op 21 december 2026 naar de Belastingdienst: <a href="https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/heffingskortingen">Belastingdienst, heffingskortingen 2027</a>, <a href="https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/belastingberekening">belastingberekening 2027</a>, <a href="https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/inkomensafhankelijke_bijdrage_zorgverzekeringswet">bijdrage Zvw 2027</a>.</p>
 
   <h2>Meer weten dan alleen het maandbedrag?</h2>
   <p>De volledige rekenhulp "Wat houd ik over in 2027?" rekent ook je btw per kwartaal, wat je per maand overhoudt, het uurtarief dat je nodig hebt, met twee grafieken en de hele berekening in zes stappen. Hij komt binnenkort in de <a href="https://payhip.com/KlaarwerkStudio">winkel</a>.</p>
@@ -97,8 +97,8 @@
 </main>
 <script>
 (function(){
-  var P={g1:39247,g2:78426,t1:0.3584,t2:0.3802,t3:0.495,aft:0.3816,ahk:3154,ahkS:30910,ahkP:0.06638,
-    i1:12114,k1:1066,i2:26168,k2:5424,i3:47834,km:5813,akS:47834,akP:0.0651,za:900,mkb:0.127,zp:0.0502,zm:82547};
+  var P={g1:39337,g2:80819,t1:0.3584,t2:0.3802,t3:0.495,aft:0.3802,ahk:3164,ahkS:30910,ahkP:0.0634,
+    i1:12438,k1:1029,i2:26865,k2:5400,i3:47784,km:5791,akS:47784,akP:0.0651,za:900,mkb:0.127,zp:0.0502,zm:82543};
   function reken(w,uc){
     w=Math.max(0,w||0);
     var oa=uc?Math.min(w,P.za):0, mkb=Math.max(0,(w-oa)*P.mkb), b=Math.max(0,w-oa-mkb);

@@ -48,7 +48,7 @@
     </div>
     <div class="uitkomst">
       <div>Set aside each month</div>
-      <div class="getal" id="maand">€932</div>
+      <div class="getal" id="maand">€929</div>
       <div class="ai">for income tax and Zvw together</div>
     </div>
     <table aria-label="Calculation per year">
@@ -73,9 +73,9 @@
   <ul>
     <li>If you meet the hours criterion, the <strong>€900 self-employed deduction</strong> comes off first.</li>
     <li>Then the <strong>SME profit exemption of 12.7%</strong> comes off what is left.</li>
-    <li>You pay income tax on the rest in three brackets: <strong>35.84%</strong> up to €39,247, <strong>38.02%</strong> up to €78,426 and <strong>49.50%</strong> above that.</li>
-    <li>The <strong>general tax credit</strong> (up to €3,154) and the <strong>labour tax credit</strong> (up to €5,813) are deducted from the tax.</li>
-    <li>On top comes the <strong>Zvw contribution of 5.02%</strong> on income up to €82,547. It arrives as a separate assessment, often a year later.</li>
+    <li>You pay income tax on the rest in three brackets: <strong>35.84%</strong> up to €39,337, <strong>38.02%</strong> up to €80,819 and <strong>49.50%</strong> above that.</li>
+    <li>The <strong>general tax credit</strong> (up to €3,164) and the <strong>labour tax credit</strong> (up to €5,791) are deducted from the tax.</li>
+    <li>On top comes the <strong>Zvw contribution of 5.02%</strong> on income up to €82,543. It arrives as a separate assessment, often a year later.</li>
   </ul>
 
   <h2>What this calculator does not do</h2>
@@ -87,15 +87,15 @@
 
   <h2>Status of the figures</h2>
   <p>Status 15 December 2026: the Dutch Senate passed the 2027 Tax Plan on 15 December (<a href="https://www.eerstekamer.nl/wetsvoorstel/37022_belastingplan_2027" hreflang="nl">eerstekamer.nl, bill 37.022</a>), in the form adopted by the House of Representatives on 12 November. These figures apply from 1 January 2027. If anything changes later, we update this page and the downloads.</p>
-  <p class="ai">Sources (in Dutch): <a href="https://berthub.eu/tkconv/document.html?nummer=2026D56417">amendment no. 42 (parliamentary paper 37 022)</a>, <a href="https://berthub.eu/tkconv/document.html?nummer=2026D57504">amendment no. 80</a>, <a href="https://www.taxlive.nl/nl/documenten/vn-vandaag/tweede-kamer-toch-akkoord-met-pakket-belastingplan-2027-en-novelle-box-3/">Taxlive on the vote of 12 November</a>, Fiscale sleuteltabel 2027 (rijksfinancien.nl). The Zvw rate is an estimate from the health ministry budget; the labour tax credit thresholds are derived from 2026.</p>
+  <p class="ai">Sources (in Dutch): <a href="https://berthub.eu/tkconv/document.html?nummer=2026D56417">amendment no. 42 (parliamentary paper 37 022)</a>, <a href="https://berthub.eu/tkconv/document.html?nummer=2026D57504">amendment no. 80</a>, <a href="https://www.taxlive.nl/nl/documenten/vn-vandaag/tweede-kamer-toch-akkoord-met-pakket-belastingplan-2027-en-novelle-box-3/">Taxlive on the vote of 12 November</a>, Fiscale sleuteltabel 2027 (rijksfinancien.nl). 2027 amounts (brackets, tax credits, Zvw) updated on 21 December 2026 to the Dutch Tax Administration: <a hreflang="nl" href="https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/heffingskortingen">Belastingdienst, tax credits 2027</a>, <a hreflang="nl" href="https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/belastingberekening">tax calculation 2027</a>, <a hreflang="nl" href="https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/inkomensafhankelijke_bijdrage_zorgverzekeringswet">Zvw contribution 2027</a>.</p>
 
   <p class="ai">This page and the calculator were made with the help of AI. The formulas were checked with test cases.</p>
   <footer>Klaarwerk Studio · <a href="https://payhip.com/KlaarwerkStudio">payhip.com/KlaarwerkStudio</a></footer>
 </main>
 <script>
 (function(){
-  var P={g1:39247,g2:78426,t1:0.3584,t2:0.3802,t3:0.495,aft:0.3816,ahk:3154,ahkS:30910,ahkP:0.06638,
-    i1:12114,k1:1066,i2:26168,k2:5424,i3:47834,km:5813,akS:47834,akP:0.0651,za:900,mkb:0.127,zp:0.0502,zm:82547};
+  var P={g1:39337,g2:80819,t1:0.3584,t2:0.3802,t3:0.495,aft:0.3802,ahk:3164,ahkS:30910,ahkP:0.0634,
+    i1:12438,k1:1029,i2:26865,k2:5400,i3:47784,km:5791,akS:47784,akP:0.0651,za:900,mkb:0.127,zp:0.0502,zm:82543};
   function reken(w,uc){
     w=Math.max(0,w||0);
     var oa=uc?Math.min(w,P.za):0, mkb=Math.max(0,(w-oa)*P.mkb), b=Math.max(0,w-oa-mkb);
