@@ -100,7 +100,7 @@
     w=Math.max(0,w||0);
     var oa=uc?Math.min(w,P.za):0, mkb=Math.max(0,(w-oa)*P.mkb), b=Math.max(0,w-oa-mkb);
     var ib=Math.min(b,P.g1)*P.t1+Math.max(0,Math.min(b,P.g2)-P.g1)*P.t2+Math.max(0,b-P.g2)*P.t3;
-    ib+=Math.min(oa+mkb,Math.max(0,b-P.g2))*(P.t3-P.aft);
+    ib+=Math.min(oa+mkb,Math.max(0,w-P.g2))*(P.t3-P.aft);
     var ahk=Math.max(0,P.ahk-Math.max(0,b-P.ahkS)*P.ahkP), ak;
     if(b<=P.i1) ak=b/P.i1*P.k1; else if(b<=P.i2) ak=P.k1+(b-P.i1)/(P.i2-P.i1)*(P.k2-P.k1);
     else if(b<=P.i3) ak=P.k2+(b-P.i2)/(P.i3-P.i2)*(P.km-P.k2); else ak=P.km;
